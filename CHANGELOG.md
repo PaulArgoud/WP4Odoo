@@ -5,11 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.10.2] - 2026-11-30
 
 ### Added
 - **Release package** — `.github/workflows/release.yml` builds the installable ZIP (everything in `.distignore` left out, version checked against `wp4odoo.php` and `readme.txt`, development files refused) and attaches it to the GitHub release when a version tag is pushed; it can also be run by hand for an existing tag (with the current `.distignore`). The ZIP is now attached to the 3.10.0 and 3.10.1 releases. `.distignore` now also excludes `composer.json`, `vendor/` and stray `.smbdelete*` files
-- **Wider test matrix** — CI also runs PHP 8.4 and 8.5 and an integration job against the WordPress development version (all green; the PHP 8.4/8.5 and development-WordPress jobs are still allowed to fail, so a future PHP or WordPress release cannot block a merge); the compatibility run now covers Odoo 17 and 18 as well as 19 and 20 (JSON-2 only from Odoo 19). The on-demand API Surface workflow is re-enabled (it was disabled by GitHub for inactivity) and no longer scheduled
+- **Wider test matrix** — CI also runs PHP 8.4 and 8.5 and an integration job against the WordPress development version (all green; the PHP 8.4/8.5 and development-WordPress jobs are still allowed to fail, so a future PHP or WordPress release cannot block a merge); the compatibility run now covers Odoo 17 and 18 as well as 19 and 20 (JSON-2 only from Odoo 19). The on-demand API Surface workflow is re-enabled (it was disabled by GitHub for inactivity) and no longer scheduled. A plugin closed on WordPress.org (such as WP Crowdfunding since 2026-11-23, pending a review) is reported by the compatibility run as a known gap with its closure date instead of failing it
 
 ### Fixed
 - **PHP 8.5 deprecation** — `curl_close()` (a no-op since PHP 8.0, deprecated in 8.5) is no longer called on the pooled cURL handles; they are freed when dropped

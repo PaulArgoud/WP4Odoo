@@ -4,7 +4,7 @@ Tags: odoo, woocommerce, erp, sync, crm
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 3.10.1
+Stable tag: 3.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ Yes. Each site in a network can sync with a specific Odoo company, sharing a sin
 
 == Changelog ==
 
+= 3.10.2 =
+* Fixed: Stock sync on Odoo 14 to 17 (the Odoo product is now made storable on every version, not only 18+); Food Ordering order note on Odoo 18; PHP 8.5 deprecation notice.
+* Added: Installable ZIP attached to each GitHub release; tested on PHP 8.2 to 8.5, the WordPress development version and Odoo 17 to 20.
+
 = 3.10.1 =
 * Added: WP-CLI commands (health, db, breaker, logs, connection, webhook, bulk product sync, module info/settings/set); JSON-2 suggestion for Odoo 19+; warning when the Odoo Members app is missing.
 * Fixed: `wp wp4odoo sync run` and `cleanup orphans`; complete data removal on uninstall (including multisite); API key erased when saving credentials without one; Job Manager status on recent Odoo; WC Product Add-Ons attribute sync; wrong Odoo product template resolved by Add-Ons, Bundles and Jeero.
@@ -90,6 +94,9 @@ Yes. Each site in a network can sync with a specific Odoo company, sharing a sin
 See [CHANGELOG.md](https://github.com/PaulArgoud/wp4odoo/blob/main/CHANGELOG.md) for the complete history.
 
 == Upgrade Notice ==
+
+= 3.10.2 =
+Fixes stock sync on Odoo 14 to 17 and a PHP 8.5 deprecation notice. Safe upgrade.
 
 = 3.10.1 =
 Adds a complete WP-CLI, fixes uninstall cleanup and several Odoo 19/20 compatibility issues. Safe upgrade.
