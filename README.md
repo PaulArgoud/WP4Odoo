@@ -23,11 +23,11 @@ Modular WordPress plugin that creates a seamless, bidirectional bridge between W
 - **Webhooks** — REST API endpoints for real-time notifications from Odoo, with per-IP rate limiting
 - **Admin Dashboard** — 6-tab settings interface (Connection, Sync, Modules, Queue, Logs, Health) with guided onboarding and system health monitoring. The Health tab also shows the detected Odoo version, the state of the plugin's database tables, the fields skipped on push because the Odoo version does not have them, and the plugins running above their tested version
 - **Self-healing database** — Missing tables or pending migrations (files copied or updated in place, activation hook skipped) are repaired automatically on the next admin request; a failure is reported in an admin notice and the Health tab
-- **WP-CLI** — Full command suite: `wp wp4odoo status|test|sync|queue|module` for headless management
+- **WP-CLI** — Full command suite (`status`, `health`, `test`, `connection`, `sync`, `queue`, `module`, `logs`, `db`, `breaker`, `webhook`, `cache`, `cleanup`, `reconcile`) covering every admin-UI operation, for headless management
 - **WPML / Polylang Translation Sync** — Multilingual product sync via WPML or Polylang: pushes translated names/descriptions to Odoo with language context, pulls translations back to create/update translated posts. Category and attribute value translations included
 - **Multisite** — WordPress Multisite support: each site in a network syncs with a specific Odoo company (`res.company`). Shared network connection with per-site company_id mapping. Network admin page for centralized configuration
 - **Extensible** — Register custom modules via `wp4odoo_register_modules`; filter data with `wp4odoo_map_to_odoo_*` / `wp4odoo_map_from_odoo_*`; map ACF or JetEngine custom fields to Odoo via meta-modules
-- **Multilingual** — 1074 translatable strings, ships with English, French, and Spanish. Translation-ready via `.po`/`.mo`
+- **Multilingual** — 1077 translatable strings, ships with English, French, and Spanish. Translation-ready via `.po`/`.mo`
 
 ## Requirements
 
@@ -54,9 +54,9 @@ PHP 8.2+, MySQL 8.0+ / MariaDB 10.5+, WordPress 6.0+, Odoo 17+ (JSON-RPC / JSON-
 
 WordPress compatibility: requires 6.0+, tested up to **WordPress 7.1** (PHP 8.3, WooCommerce 11.x).
 
-Odoo field changes: fields that a given Odoo version does not have (for example `res.partner.company_name` in Odoo 20) are skipped with a warning (listed in the Health tab) instead of making Odoo reject the record, and fields renamed between versions are translated automatically. The Odoo *Members* app (`membership`) does not exist in Odoo 19 and 20, so the membership modules (MemberPress, PMPro, RCP, WooCommerce Memberships) cannot push memberships there; Helpdesk, Subscriptions, Documents, Knowledge and Field Service remain Odoo Enterprise apps.
+Odoo field changes: fields that a given Odoo version does not have (for example `res.partner.company_name` in Odoo 20) are skipped with a warning (listed in the Health tab) instead of making Odoo reject the record, and fields renamed between versions are translated automatically. The Odoo *Members* app (`membership`) does not exist in Odoo 18 to 20, so the membership modules (MemberPress, PMPro, RCP, WooCommerce Memberships) cannot push memberships there; Helpdesk, Subscriptions, Documents, Knowledge and Field Service remain Odoo Enterprise apps.
 
-Stock sync on Odoo 18+: Odoo only holds stock for products that track inventory, so the plugin enables *Track Inventory* (`is_storable`) on the Odoo product automatically before pushing a stock quantity.
+Stock sync: Odoo only holds stock for storable products, so the plugin makes the Odoo product storable automatically before pushing a stock quantity, with the field of the connected version (`type` on Odoo 14–15, `detailed_type` on 16–17, *Track Inventory* / `is_storable` on 18+).
 
 > **Note on Odoo's external API:** Odoo has deprecated the `/jsonrpc` and `/xmlrpc` endpoints in favour of `/json/2`. The deprecated endpoints still work on Odoo 20, and the plugin supports both: keep JSON-RPC/XML-RPC, or switch to JSON-2 on Odoo 19+.
 

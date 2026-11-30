@@ -944,7 +944,7 @@ The protocol is configurable in options (`wp4odoo_connection.protocol`). JSON-RP
 
 `Odoo_Auth::remember_server_version()` stores the version found by a connection test and flushes the cached model schemas when it changed; `Odoo_Auth::protocol_hint()` suggests JSON-2 from Odoo 19. Modules that rely on an Odoo app that may be missing wrap their dependency status in `warn_if_odoo_model_missing()` (warning only, probe cached for an hour, nothing reported while the answer is unknown).
 
-On Odoo 18+, `Stock_Handler::push_stock()` first calls `ensure_storable()`: Odoo rejects quants for non-storable products, so the product template is switched to `is_storable = true` when it is not already.
+`Stock_Handler::push_stock()` first calls `ensure_storable()`: Odoo rejects quants for non-storable products, so the product template is made storable when it is not already, with the field of the connected version (`type = 'product'` on 14–15, `detailed_type = 'product'` on 16–17, `is_storable = true` on 18+). Nothing is changed while the Odoo version is unknown.
 
 **Server version detection:** All transports capture the Odoo server version during authentication. JSON-RPC authenticates with `common.authenticate` on `/jsonrpc` (it accepts a password or an API key, whereas `/web/session/authenticate` rejects API keys; the session login is only a fallback) and reads `common.version`. XML-RPC calls `version()` on `/xmlrpc/2/common` after auth (non-blocking try/catch). JSON-2 reads it from `/web/webclient/version_info` (best effort, since JSON-2 has no version call). The version is stored in `Odoo_Transport_Base::$server_version` and accessible via `get_server_version(): ?string`. On successful connection test, the AJAX handler persists the version in `wp4odoo_odoo_version` option for use in compatibility reporting and diagnostics.
 
@@ -1382,7 +1382,7 @@ All user inputs are sanitized with:
 - **Attribute value translation**: `Variant_Handler` tracks attribute value Odoo IDs in `entity_map`; accumulated per-taxonomy for translated term name pull
 - **Tax mapping**: configurable WC tax class → Odoo `account.tax` ID mapping; applied per order line during push as `tax_id` Many2many `[6, 0, [id]]` tuples
 - **Shipping mapping**: configurable WC shipping method → Odoo `delivery.carrier` ID mapping; sets `carrier_id` on `sale.order` during push
-- **Bidirectional stock sync**: `Stock_Handler` pushes WC stock changes to Odoo. Version-adaptive: `stock.quant` + `action_apply_inventory()` for Odoo 16+, `stock.change.product.qty` wizard for v14-15. On Odoo 18+, the Odoo product is first switched to storable (`is_storable`) when needed. Anti-loop guard via `mark_importing()` prevents re-enqueue during pull
+- **Bidirectional stock sync**: `Stock_Handler` pushes WC stock changes to Odoo. Version-adaptive: `stock.quant` + `action_apply_inventory()` for Odoo 16+, `stock.change.product.qty` wizard for v14-15. The Odoo product is first made storable when needed (`type` on 14–15, `detailed_type` on 16–17, `is_storable` on 18+). Anti-loop guard via `mark_importing()` prevents re-enqueue during pull
 
 **Settings:** `sync_products`, `sync_orders`, `sync_stock`, `sync_product_images`, `sync_gallery_images`, `sync_pricelist`, `sync_shipments`, `convert_currency`, `auto_confirm_orders`, `sync_taxes`, `tax_mapping`, `sync_shipping`, `shipping_mapping` — `sync_products` and `sync_orders` are checked at callback level (each hook checks the relevant setting before enqueuing)
 
