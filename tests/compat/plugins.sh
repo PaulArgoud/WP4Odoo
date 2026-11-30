@@ -18,6 +18,19 @@ while read -r mod slug; do
 	total=$((total + 1))
 	if [ "$slug" != "woocommerce" ]; then
 		wp plugin is-installed "$slug" 2>/dev/null || wp plugin install "$slug" >/dev/null 2>&1
+		# A plugin closed on WordPress.org (often temporarily, pending a review) cannot be
+		# downloaded: report it as a known gap, with its closure date, instead of a failure.
+		if ! wp plugin is-installed "$slug" 2>/dev/null; then
+			closed=$(COMPAT_SLUG="$slug" php -r '
+				$ctx = stream_context_create( [ "http" => [ "ignore_errors" => true, "timeout" => 20 ] ] );
+				$b   = json_decode( (string) @file_get_contents( "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=" . rawurlencode( (string) getenv( "COMPAT_SLUG" ) ), false, $ctx ), true );
+				if ( ! empty( $b["closed"] ) ) { echo $b["closed_date"] ?? "unknown date"; }
+			' 2>/dev/null)
+			if [ -n "$closed" ]; then
+				echo "[KNOWN] $mod — $slug is closed on WordPress.org (since $closed) and cannot be downloaded.  <- $slug"
+				continue
+			fi
+		fi
 		# An activation failure is not fatal here: check-plugin.php then reports the
 		# module as not detected, which is a failure unless listed in known-issues.php.
 		act=$(wp plugin activate "$slug" 2>&1) || echo "note: $slug could not be activated: $(echo "$act" | tail -1)"

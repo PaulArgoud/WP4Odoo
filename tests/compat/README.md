@@ -12,6 +12,8 @@ API Surface scan (`tests/ApiSurface`, source-level).
 
 Anything that fails and is not listed in `known-issues.php` fails the run; that file documents the
 accepted gaps (Enterprise-only models, removed Odoo fields, plugins that need extra setup).
+A plugin closed on WordPress.org (often temporarily, pending a review) cannot be downloaded:
+`plugins.sh` reports it as `[KNOWN]` with its closure date instead of failing the run.
 
 ## Running it in CI
 
