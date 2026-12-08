@@ -280,8 +280,9 @@ class Sync_Engine {
 			return 0;
 		}
 
-		$processed = 0;
-		$iteration = 0;
+		$processed      = 0;
+		$iteration      = 0;
+		$memory_skipped = false;
 
 		try {
 			// Early memory check: avoid loading the full batch into memory when
@@ -292,6 +293,7 @@ class Sync_Engine {
 					'Memory threshold reached before fetching jobs, skipping batch.',
 					[ 'memory_usage_mb' => round( memory_get_usage( true ) / 1048576, 1 ) ]
 				);
+				$memory_skipped = true;
 				return 0;
 			}
 
@@ -386,6 +388,8 @@ class Sync_Engine {
 		} finally {
 			$this->release_lock( $lock_name );
 			$this->queue_repo->invalidate_stats_cache();
+			// Peak memory of this run, reported by the Health tab and `wp wp4odoo health`.
+			Memory_Usage::record_sync_run( $memory_skipped );
 		}
 
 		if ( $processed > 0 ) {

@@ -45,11 +45,13 @@ class Module_Registry {
 	private array $version_warnings = [];
 
 	/**
-	 * Deferred modules: detected but not yet instantiated.
+	 * Deferred modules: disabled, not yet detected nor instantiated.
 	 *
-	 * Modules that pass detection but are disabled are stored here to
-	 * avoid unnecessary class loading. Materialized on demand via get()
-	 * or all().
+	 * Disabled modules are stored here without calling detect(), which
+	 * would load the module class, its traits and its parent on every
+	 * request (148 files for the built-in modules). They are detected and
+	 * instantiated on demand via get() or all() — admin screens and
+	 * WP-CLI — and dropped when their plugin is not detected.
 	 *
 	 * @since 3.6.0
 	 * @var array<string, class-string<Module_Base>>
@@ -266,12 +268,10 @@ class Module_Registry {
 		// phpcs:enable
 
 		foreach ( $module_defs as [ $id, $class ] ) {
-			if ( $class::detect() ) {
-				if ( $this->settings->is_module_enabled( $id ) ) {
-					$this->register( $id, new $class( $client_provider, $entity_map, $settings ) );
-				} else {
-					$this->deferred[ $id ] = $class;
-				}
+			if ( ! $this->settings->is_module_enabled( $id ) ) {
+				$this->deferred[ $id ] = $class; // Detected only when needed (see materialize()).
+			} elseif ( $class::detect() ) {
+				$this->register( $id, new $class( $client_provider, $entity_map, $settings ) );
 			}
 		}
 
@@ -446,7 +446,7 @@ class Module_Registry {
 	}
 
 	/**
-	 * Instantiate a single deferred module.
+	 * Detect, then instantiate, a single deferred module.
 	 *
 	 * @since 3.6.0
 	 *
@@ -462,6 +462,9 @@ class Module_Registry {
 		unset( $this->deferred[ $id ] );
 
 		try {
+			if ( ! $class::detect() ) {
+				return; // Third-party plugin not active: the module is not offered.
+			}
 			$this->modules[ $id ] = new $class( $this->client_provider, $this->entity_map, $this->settings );
 		} catch ( \Throwable $e ) {
 			// Track the failure so get() returns null immediately

@@ -67,6 +67,36 @@ class SyncEngineTest extends TestCase {
 		$this->assertSame( 0, $processed );
 	}
 
+	// ─── Memory report ─────────────────────────────────────
+
+	public function test_run_records_its_memory_usage(): void {
+		$this->wpdb->get_var_return     = '1';
+		$this->wpdb->get_results_return = [];
+
+		( new Sync_Engine( wp4odoo_test_module_resolver(), wp4odoo_test_queue_repo(), wp4odoo_test_settings() ) )->process_queue();
+
+		$run = \WP4Odoo\Memory_Usage::last_sync_run();
+		$this->assertNotNull( $run );
+		$this->assertFalse( $run['skipped'] );
+	}
+
+	public function test_run_skipped_for_memory_is_recorded(): void {
+		$this->wpdb->get_var_return     = '1';
+		$this->wpdb->get_results_return = [];
+
+		// A limit just above current usage puts it past the 80% stop threshold.
+		$original = (string) ini_get( 'memory_limit' );
+		ini_set( 'memory_limit', (string) ( memory_get_usage( true ) + 8 * MB_IN_BYTES ) );
+		try {
+			$processed = ( new Sync_Engine( wp4odoo_test_module_resolver(), wp4odoo_test_queue_repo(), wp4odoo_test_settings() ) )->process_queue();
+		} finally {
+			ini_set( 'memory_limit', $original );
+		}
+
+		$this->assertSame( 0, $processed );
+		$this->assertTrue( \WP4Odoo\Memory_Usage::last_sync_run()['skipped'] );
+	}
+
 	// ─── Successful job processing ─────────────────────────
 
 	public function test_process_queue_processes_push_job_successfully(): void {

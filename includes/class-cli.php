@@ -598,7 +598,7 @@ class CLI {
 	}
 
 	/**
-	 * Print the health report: connection, database, queue, circuit breakers, cron, compatibility.
+	 * Print the health report: connection, database, queue, circuit breakers, cron, memory, compatibility, skipped fields.
 	 *
 	 * Exits with status 1 when a check is in error, so it can be used for monitoring.
 	 *

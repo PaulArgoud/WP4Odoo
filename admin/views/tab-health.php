@@ -14,6 +14,7 @@
  * @var mixed  $db_error         Last table-creation failure (array with `tables` and `error`) or empty.
  * @var array  $schema_drops     Fields dropped from pushes (model.field => {count, modules, last}).
  * @var string $odoo_version     Odoo server version detected by the last connection test.
+ * @var array  $memory           PHP memory headroom from Memory_Usage::assess() ({status, detail}).
  *
  * @package WP4Odoo
  */
@@ -25,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Determine overall system status.
 $is_cb_open    = ! empty( $cb_state['opened_at'] );
 $has_module_cb = ! empty( $open_modules );
-$has_warnings  = ! empty( $cron_warning ) || ! empty( $version_warnings ) || $is_cb_open || $has_module_cb || ! empty( $missing_tables ) || ! empty( $schema_drops );
+$has_warnings  = ! empty( $cron_warning ) || ! empty( $version_warnings ) || $is_cb_open || $has_module_cb || ! empty( $missing_tables ) || ! empty( $schema_drops ) || 'ok' !== $memory['status'];
 $success_rate  = $health_metrics['success_rate'] ?? 100.0;
 $is_degraded   = $has_warnings || $success_rate < 90.0;
 $status_class  = $is_degraded ? 'wp4odoo-health-degraded' : 'wp4odoo-health-ok';
@@ -194,6 +195,21 @@ $warning_count = count( $version_warnings );
 						<?php endif; ?>
 					</p>
 				<?php endif; ?>
+			</td>
+		</tr>
+
+		<!-- PHP memory -->
+		<tr>
+			<th scope="row"><?php esc_html_e( 'PHP memory', 'wp4odoo' ); ?></th>
+			<td>
+				<?php if ( 'error' === $memory['status'] ) : ?>
+					<span class="wp4odoo-badge wp4odoo-badge-failed"><?php esc_html_e( 'Too low', 'wp4odoo' ); ?></span>
+				<?php elseif ( 'warning' === $memory['status'] ) : ?>
+					<span class="wp4odoo-badge wp4odoo-badge-warning"><?php esc_html_e( 'Low headroom', 'wp4odoo' ); ?></span>
+				<?php else : ?>
+					<span class="wp4odoo-badge wp4odoo-badge-completed"><?php esc_html_e( 'OK', 'wp4odoo' ); ?></span>
+				<?php endif; ?>
+				<span class="description"><?php echo esc_html( $memory['detail'] ); ?></span>
 			</td>
 		</tr>
 

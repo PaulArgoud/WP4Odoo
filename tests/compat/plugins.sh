@@ -12,11 +12,30 @@ total=0
 # (Sensei LMS redirects to its setup wizard and exits): every later `wp plugin` command
 # then dies silently and no plugin can be deactivated. Keep the plain CLI context.
 wp() { command wp --context=cli "$@"; }
+# Reads and writes options without loading any plugin, so a broken plugin cannot block it.
+wp_bare() { command wp --context=cli --skip-plugins --skip-themes "$@"; }
+
+active_plugins() { wp_bare option get active_plugins --format=json 2>/dev/null; }
 
 # wp-env installs WooCommerce as "woocommerce.latest-stable"; several plugins (e.g. WC Vendors)
 # check for the standard path woocommerce/woocommerce.php, so use the regular copy.
 wp plugin deactivate woocommerce.latest-stable >/dev/null 2>&1 || true
 wp plugin install woocommerce --activate >/dev/null 2>&1 || wp plugin activate woocommerce >/dev/null 2>&1 || true
+
+# Pre-flight: if WordPress does not even load with WP4Odoo + WooCommerce (e.g. the PHP memory
+# limit is too low), every module would fail for the same reason. Report it once and stop.
+preflight=$(wp eval 'echo ( function_exists( "wp4odoo" ) && function_exists( "WC" ) ) ? "baseline-loaded" : "baseline-incomplete";' 2>&1)
+if ! grep -q 'baseline-' <<<"$preflight"; then
+	echo "[FAIL] environment — WordPress does not load with WP4Odoo and WooCommerce: $(grep -m1 -E 'Fatal|Error' <<<"$preflight" || tail -1 <<<"$preflight")"
+	exit 1
+fi
+
+# Baseline: WP4Odoo + WooCommerce. It is restored after every module, whatever the plugin did.
+BASE=$(active_plugins)
+if ! grep -q 'baseline-loaded' <<<"$preflight" || ! grep -qi 'wp4odoo.php' <<<"$BASE" || ! grep -qE 'woocommerce\\?/woocommerce\.php' <<<"$BASE"; then
+	echo "[FAIL] environment — WP4Odoo and WooCommerce (woocommerce/woocommerce.php) must both be active (active plugins: ${BASE:-none})."
+	exit 1
+fi
 
 while read -r mod slug; do
 	[[ -z "$mod" || "$mod" == \#* ]] && continue
@@ -48,9 +67,14 @@ while read -r mod slug; do
 	echo "$out  <- $slug $ver"
 	if echo "$out" | grep -q '^\[FAIL\]\|Fatal error'; then
 		fail=$((fail + 1))
-		echo "  diagnostics: active plugins = $(wp plugin list --status=active --field=name 2>/dev/null | tr '\n' ' ')"
+		echo "  diagnostics: active plugins = $(active_plugins)"
 	fi
-	[ "$slug" != "woocommerce" ] && wp plugin deactivate "$slug" >/dev/null 2>&1
+	if [ "$slug" != "woocommerce" ]; then
+		# Deactivate normally (runs the plugin's deactivation hooks), then force the baseline
+		# back in case the plugin blocked WP-CLI or left other plugins active.
+		wp plugin deactivate "$slug" >/dev/null 2>&1
+		wp_bare option update active_plugins "$BASE" --format=json >/dev/null 2>&1
+	fi
 done < "$DIR/plugins.txt"
 
 echo

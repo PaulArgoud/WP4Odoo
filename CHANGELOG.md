@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- **PHP memory in the health report** — The Health tab and `wp wp4odoo health` show the memory used by the current request and by the last sync run against the PHP limit. Each sync run now records its peak usage (option `wp4odoo_sync_memory`, written only when the rounded figures change). Warning from 70% of the limit; error when the last run was skipped because memory was already near the limit before the first job — the sync engine stops at 80%, so on a site whose plugins use most of a low limit (WordPress 7.2 + WooCommerce reach about 127 MB of 128M in WP-CLI) synchronization stalled with only a log line
+- **Weekly CI run and failure issues** — `ci.yml` also runs weekly; a failed scheduled CI or compatibility run opens a GitHub issue (or comments on the one already open) with the failing jobs or checks
+- **Compatibility run: environment line** — The run starts by printing the WordPress, WP-CLI, PHP, WooCommerce and WP4Odoo versions and the memory peak (`tests/compat/environment.sh`), also shown in the run summary and in the failure issue
+
+### Changed
+- **Lighter boot** — Disabled modules are no longer detected on every request: `detect()` loaded each module class with its traits and parent (148 files) even when no module was enabled. Detection now happens when the module is needed (admin screens, WP-CLI). With no module enabled, WP4Odoo loads 33 files instead of 177 and uses about 2 MB instead of 6 MB per request
+- **CI** — PHP 8.4 and 8.5 and the WordPress development version are now required jobs (green for several runs); the integration job uses Node 22
+- **Compatibility run** — `plugins.sh` checks once that WordPress loads with WP4Odoo and WooCommerce and stops with one clear message if not (a too-low memory limit produced 45 identical failures on 2026-12-07), and restores the baseline plugins after each module even when a plugin breaks WP-CLI
+
 ## [3.10.3] - 2026-12-08
 
 ### Changed

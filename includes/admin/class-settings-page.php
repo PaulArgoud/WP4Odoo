@@ -422,6 +422,7 @@ class Settings_Page {
 		$db_error       = get_option( \WP4Odoo\Database_Migration::OPT_DB_ERROR, [] );
 		$schema_drops   = \WP4Odoo\Schema_Drop_Log::all();
 		$odoo_version   = (string) get_option( 'wp4odoo_odoo_version', '' );
+		$memory         = \WP4Odoo\Memory_Usage::assess();
 
 		include WP4ODOO_PLUGIN_DIR . 'admin/views/tab-health.php';
 	}

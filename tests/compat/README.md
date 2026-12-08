@@ -8,7 +8,8 @@ API Surface scan (`tests/ApiSurface`, source-level).
 |---|---|
 | `odoo-fields.php` | Every field a module maps by default exists in the Odoo schema (or is renamed through `$odoo_field_renames`), for each Odoo version (17 to 20). |
 | `odoo-flows.php` | Contacts, CRM leads, products, stock, sale orders, invoices and error handling, through JSON-RPC and XML-RPC (and JSON-2 from Odoo 19). |
-| `plugins.sh` + `check-plugin.php` | For each free plugin: install the latest release, activate it, and check that its module is detected (`detect()`) and its dependency check reports no problem. |
+| `environment.sh` | Prints the WordPress, WP-CLI, PHP, WooCommerce and WP4Odoo versions and the memory peak, so a failure caused by a new release of the environment is diagnosed at a glance. |
+| `plugins.sh` + `check-plugin.php` | For each free plugin: install the latest release, activate it, and check that its module is detected (`detect()`) and its dependency check reports no problem. Stops with a single `[FAIL] environment` line if WordPress does not load with WP4Odoo and WooCommerce. |
 
 Anything that fails and is not listed in `known-issues.php` fails the run; that file documents the
 accepted gaps (Enterprise-only models, removed Odoo fields, plugins that need extra setup).
@@ -17,7 +18,9 @@ A plugin closed on WordPress.org (often temporarily, pending a review) cannot be
 
 ## Running it in CI
 
-`.github/workflows/compat.yml` runs weekly and on demand (*Actions → Compatibility → Run workflow*).
+`.github/workflows/compat.yml` runs weekly, on demand (*Actions → Compatibility → Run workflow*) and on pushes touching
+`tests/compat/`. A failed weekly run opens a GitHub issue (or comments on the open one) with the environment line and the
+failing checks.
 
 ## Running it locally
 
@@ -29,6 +32,7 @@ npx wp-env start
 tests/compat/odoo-setup.sh          # starts Odoo 17, 18, 19 and 20, installs apps, writes .keys/
 tests/compat/connect-network.sh     # makes them reachable as http://odoo19:8069 / http://odoo20:8069
 
+npx wp-env run tests-cli bash wp-content/plugins/wp4odoo/tests/compat/environment.sh
 npx wp-env run tests-cli wp eval-file wp-content/plugins/wp4odoo/tests/compat/odoo-fields.php
 npx wp-env run tests-cli wp eval-file wp-content/plugins/wp4odoo/tests/compat/odoo-flows.php
 npx wp-env run tests-cli bash wp-content/plugins/wp4odoo/tests/compat/plugins.sh

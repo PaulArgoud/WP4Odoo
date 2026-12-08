@@ -12,6 +12,10 @@ on:
       - 'tests/compat/**'
       - '.github/workflows/compat.yml'
 
+permissions:
+  contents: read
+  issues: write # report-scheduled-failure.sh
+
 jobs:
   compat:
     name: Odoo 17 to 20 and latest plugins
@@ -54,6 +58,9 @@ jobs:
             sleep $((i * 15))
           done
 
+      - name: Environment — versions and memory headroom
+        run: npx wp-env run tests-cli bash wp-content/plugins/wp4odoo/tests/compat/environment.sh | tee "$RUNNER_TEMP/environment.log"
+
       - name: Start and initialise Odoo 17, 18, 19 and 20
         run: bash tests/compat/odoo-setup.sh
 
@@ -79,9 +86,24 @@ jobs:
             echo '### Compatibility run'
             echo
             echo '```'
+            grep -E '^(WordPress|WP-CLI|PHP|WooCommerce|WP4Odoo|Memory) ' "$RUNNER_TEMP/environment.log" || true
+            echo
             grep -E '^\[(PASS|FAIL|KNOWN)\]|verified' "$RUNNER_TEMP/plugins.log" || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open an issue (scheduled runs only)
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            cat "$RUNNER_TEMP/environment.log" 2>/dev/null || true
+            echo
+            grep -E '^\[FAIL\]|Fatal error|verified' "$RUNNER_TEMP/plugins.log" 2>/dev/null || echo 'See the run log: the failure happened before the plugin checks.'
+          } > "$RUNNER_TEMP/failure.txt"
+          bash .github/scripts/report-scheduled-failure.sh 'Weekly compatibility run failed' "$RUNNER_TEMP/failure.txt"
 
       - name: Stop wp-env and Odoo
         if: always()

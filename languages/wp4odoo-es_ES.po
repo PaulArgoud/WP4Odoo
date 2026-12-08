@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: WP4Odoo 3.9.2\n"
 "Report-Msgid-Bugs-To: support@avalia.io\n"
-"POT-Creation-Date: 2026-11-12 05:04+0100\n"
+"POT-Creation-Date: 2026-12-08 20:56+0100\n"
 "PO-Revision-Date: 2026-02-15 12:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
@@ -16,11 +16,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. translators: %s: conflicting module identifier
 #: includes/trait-cli-module-commands.php:83
 #, php-format
 msgid "  Disabled conflicting module: %s"
 msgstr "  Módulo en conflicto desactivado: %s"
 
+#. translators: 1: enabled module name, 2: comma-separated disabled module names
 #: includes/admin/trait-ajax-module-handlers.php:91
 #, php-format
 msgid ""
@@ -30,37 +32,45 @@ msgstr ""
 "«%1$s» es mutuamente excluyente con %2$s. Los módulos en conflicto han sido "
 "desactivados."
 
+#. translators: 1: completed steps, 2: total steps
 #: admin/views/partial-checklist.php:27
 #, php-format
 msgid "%1$d / %2$d completed"
 msgstr "%1$d / %2$d completado(s)"
 
-#: admin/views/tab-health.php:86 admin/views/tab-health.php:113
+#. translators: %1$d: failure count, %2$s: datetime
+#. translators: 1: failure count, 2: datetime
+#: admin/views/tab-health.php:87 admin/views/tab-health.php:114
 #, php-format
 msgid "%1$d failures — opened %2$s"
 msgstr "%1$d fallos — abierto el %2$s"
 
-#: includes/trait-cli-system-commands.php:126
+#. translators: 1: number of fields, 2: field names
+#: includes/trait-cli-system-commands.php:130
 #, php-format
 msgid "%1$d field(s) not sent to Odoo: %2$s"
 msgstr "%1$d campo(s) no enviado(s) a Odoo: %2$s"
 
+#. translators: 1: number of jobs deleted, 2: number of days
 #: includes/trait-cli-queue-commands.php:136
 #, php-format
 msgid "%1$d job(s) deleted (older than %2$d days)."
 msgstr "%1$d tarea(s) eliminada(s) (más de %2$d días)."
 
+#. translators: 1: pending, 2: processing, 3: failed, 4: success rate
 #: includes/trait-cli-system-commands.php:83
 #, php-format
 msgid "%1$d pending, %2$d processing, %3$d failed, success rate %4$.1f%%"
 msgstr ""
 "%1$d pendientes, %2$d en proceso, %3$d fallidos, tasa de éxito %4$.1f%%"
 
+#. translators: 1: number of products enqueued, 2: total number of products
 #: includes/admin/class-bulk-handler.php:126
 #, php-format
 msgid "%1$d product(s) enqueued for import (%2$d found in Odoo)."
 msgstr "%1$d producto(s) en cola para importar (%2$d encontrados en Odoo)."
 
+#. translators: 1: number of products enqueued, 2: total number of products
 #: includes/admin/class-bulk-handler.php:120
 #, php-format
 msgid ""
@@ -70,6 +80,7 @@ msgstr ""
 "%1$d producto(s) en cola para importación (%2$d encontrados en Odoo). "
 "Operación expirada — ejecute de nuevo para continuar."
 
+#. translators: %1$s: plugin name, %2$s: detected version, %3$s: last tested version
 #: includes/trait-dependency-helpers.php:211
 #, php-format
 msgid ""
@@ -79,11 +90,13 @@ msgstr ""
 "%1$s %2$s no ha sido probado (probado hasta %3$s). Pueden ocurrir "
 "incompatibilidades."
 
+#. translators: %1$s: plugin name, %2$s: detected version, %3$s: minimum version
 #: includes/trait-dependency-helpers.php:188
 #, php-format
 msgid "%1$s %2$s is not supported (minimum required: %3$s)."
 msgstr "%1$s %2$s no es compatible (mínimo requerido: %3$s)."
 
+#. translators: %1$s: plugin name, %2$s: comma-separated list of missing table names
 #: includes/trait-dependency-helpers.php:228
 #, php-format
 msgid ""
@@ -92,11 +105,13 @@ msgstr ""
 "Tablas de base de datos %1$s faltantes: %2$s. Es posible que el plugin no "
 "esté completamente instalado."
 
+#. translators: 1: module name, 2: comma-separated list of required module IDs
 #: includes/class-module-registry.php:315
 #, php-format
 msgid "%1$s requires the following modules to be active: %2$s."
 msgstr "%1$s requiere que los siguientes módulos estén activos: %2$s."
 
+#. translators: 1: blocked module name, 2: active module ID, 3: exclusive group name
 #: includes/class-module-registry.php:332
 #, php-format
 msgid ""
@@ -106,53 +121,70 @@ msgstr ""
 "%1$s no se ha iniciado porque « %2$s » ya está activo en el grupo « %3$s ». "
 "Solo un módulo por grupo puede funcionar a la vez."
 
+#. translators: %1$s: service name, %2$s: customer name
 #: includes/modules/class-booking-module-base.php:303
 #, php-format
 msgid "%1$s — %2$s"
 msgstr "%1$s — %2$s"
 
+#. translators: %d: memory limit in MB
+#: includes/class-memory-usage.php:170
+#, php-format
+msgid "%d MB"
+msgstr "%d MB"
+
+#. translators: %d: number of items that could not be queued
 #: includes/admin/class-bulk-handler.php:133
 #: includes/admin/class-bulk-handler.php:220
 #, php-format
 msgid "%d could not be queued."
 msgstr "%d no se pudieron poner en cola."
 
+#. translators: %d: number of jobs retried
 #: includes/trait-cli-queue-commands.php:123
 #, php-format
 msgid "%d failed job(s) retried."
 msgstr "%d trabajo(s) fallido(s) reintentado(s)."
 
+#. translators: %d: number of deleted jobs
 #: includes/admin/trait-ajax-monitor-handlers.php:63
 #, php-format
 msgid "%d job(s) deleted."
 msgstr "%d trabajo(s) eliminado(s)."
 
+#. translators: %d: number of jobs
 #: includes/class-cli.php:272
 #, php-format
 msgid "%d job(s) processed."
 msgstr "%d trabajo(s) procesado(s)."
 
+#. translators: %d: number of jobs
 #: includes/admin/trait-ajax-monitor-handlers.php:40
 #, php-format
 msgid "%d job(s) retried."
 msgstr "%d trabajo(s) reintentado(s)."
 
+#. translators: %d: number of jobs
 #: includes/class-cli.php:269
 #, php-format
 msgid "%d job(s) would be processed (dry-run)."
 msgstr "%d tarea(s) se procesaría(n) (simulación)."
 
+#. translators: %d: number of deleted log entries
+#. translators: %d: number of log entries deleted
 #: includes/admin/trait-ajax-monitor-handlers.php:112
-#: includes/trait-cli-system-commands.php:295
+#: includes/trait-cli-system-commands.php:299
 #, php-format
 msgid "%d log entry(ies) deleted."
 msgstr "%d entrada(s) de registro eliminada(s)."
 
+#. translators: %d: number of orphaned mappings removed
 #: includes/class-cli.php:420 includes/class-cli.php:526
 #, php-format
 msgid "%d orphaned mapping(s) removed."
 msgstr "%d correspondencia(s) huérfana(s) eliminada(s)."
 
+#. translators: %d: number of products enqueued
 #: includes/admin/class-bulk-handler.php:209
 #, php-format
 msgid ""
@@ -162,18 +194,23 @@ msgstr ""
 "%d producto(s) en cola para exportación. Operación expirada — ejecute de "
 "nuevo para continuar."
 
+#. translators: %d: number of products enqueued
 #: includes/admin/class-bulk-handler.php:214
 #, php-format
 msgid "%d product(s) enqueued for export."
 msgstr "%d producto(s) puesto(s) en cola para exportación."
 
-#: admin/views/tab-health.php:217
+#. translators: %d: number of times
+#: admin/views/tab-health.php:233
 #, php-format
 msgid "%d time"
 msgid_plural "%d times"
 msgstr[0] "%d vez"
 msgstr[1] "%d veces"
 
+#. translators: %s: plugin name
+#. translators: %s: form plugin name
+#. translators: %s: plugin name
 #: includes/modules/class-food-ordering-module.php:265
 #: includes/modules/class-forms-module.php:641
 #: includes/modules/class-survey-quiz-module.php:246
@@ -181,11 +218,13 @@ msgstr[1] "%d veces"
 msgid "%s is not active."
 msgstr "%s no está activo."
 
+#. translators: %s: number of items
 #: admin/views/tab-queue.php:168
 #, php-format
 msgid "%s item(s)"
 msgstr "%s elemento(s)"
 
+#. translators: %s: plugin name
 #: includes/trait-dependency-helpers.php:167
 #, php-format
 msgid "%s must be installed and activated to use this module."
@@ -254,7 +293,7 @@ msgstr ""
 "Active el modo desarrollador, luego vaya a Ajustes > Técnico > "
 "Automatización > Acciones automatizadas."
 
-#: admin/views/tab-health.php:50
+#: admin/views/tab-health.php:51
 msgid "Active modules"
 msgstr "Módulos activos"
 
@@ -274,6 +313,7 @@ msgstr "Añadir nuevo pedido"
 msgid "Add New Task"
 msgstr "Añadir nueva tarea"
 
+#. translators: %s: header name
 #: admin/views/tab-connection.php:241
 #, php-format
 msgid "Add a custom header %s with the token shown above."
@@ -295,20 +335,21 @@ msgstr "AffiliateWP"
 msgid "AffiliateWP module enabled but AffiliateWP is not active."
 msgstr "Módulo AffiliateWP activado pero AffiliateWP no está activo."
 
+#. translators: %d: number of transients deleted
 #: includes/class-cli.php:567
 #, php-format
 msgid "All caches flushed (%d schema transient(s) deleted)."
 msgstr "Todas las cachés vaciadas (%d transient(s) de esquema eliminado(s))."
 
-#: includes/trait-cli-system-commands.php:237
+#: includes/trait-cli-system-commands.php:241
 msgid "All circuit breakers reset."
 msgstr "Todos los cortacircuitos se han restablecido."
 
-#: admin/views/tab-health.php:122
+#: admin/views/tab-health.php:123
 msgid "All closed"
 msgstr "Todos cerrados"
 
-#: includes/trait-cli-system-commands.php:120
+#: includes/trait-cli-system-commands.php:124
 msgid "All detected plugins are within their tested range."
 msgstr ""
 "Todos los plugins detectados están dentro de su rango de versiones probado."
@@ -321,7 +362,7 @@ msgstr "Todos los niveles"
 msgid "All modules"
 msgstr "Todos los módulos"
 
-#: admin/views/tab-health.php:183
+#: admin/views/tab-health.php:184
 msgid "All present"
 msgstr "Todas presentes"
 
@@ -329,10 +370,11 @@ msgstr "Todas presentes"
 msgid "All roles"
 msgstr "Todos los roles"
 
-#: includes/trait-cli-system-commands.php:186
+#: includes/trait-cli-system-commands.php:190
 msgid "All tables are present and the schema is up to date."
 msgstr "Todas las tablas están presentes y el esquema está actualizado."
 
+#. translators: %d: schema version
 #: includes/trait-cli-system-commands.php:69
 #, php-format
 msgid "All tables present (schema version %d)."
@@ -419,6 +461,7 @@ msgstr ""
 msgid "Attempts"
 msgstr "Intentos"
 
+#. translators: %s: error message
 #: includes/api/class-odoo-json2.php:84
 #, php-format
 msgid "Authentication failed: %s"
@@ -550,7 +593,7 @@ msgstr "Validar automáticamente las donaciones en Odoo después de su creación
 msgid "Automatically validate payments in Odoo after creation."
 msgstr "Validar automáticamente los pagos en Odoo después de su creación."
 
-#: admin/views/tab-health.php:63
+#: admin/views/tab-health.php:64
 msgid "Average latency"
 msgstr "Latencia media"
 
@@ -596,6 +639,7 @@ msgstr "Bidireccional"
 msgid "Bidirectional stock sync between WooCommerce and Odoo."
 msgstr "Sincronización bidireccional de stock entre WooCommerce y Odoo."
 
+#. translators: %d: blog ID
 #: includes/class-cli.php:63
 #, php-format
 msgid "Blog ID %d does not exist."
@@ -616,6 +660,7 @@ msgstr "Bookly"
 msgid "Bookly module enabled but Bookly is not active."
 msgstr "Módulo Bookly activado pero Bookly no está activo."
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:393
 #, php-format
 msgid "Bricks: %s"
@@ -649,12 +694,13 @@ msgstr "Cancelar"
 msgid "Cancel this job?"
 msgstr "¿Cancelar este trabajo?"
 
+#. translators: %s: name of the conflicting active module
 #: admin/views/tab-modules.php:87
 #, php-format
 msgid "Cannot be active simultaneously with \"%s\"."
 msgstr "No puede estar activo simultáneamente con «%s»."
 
-#: includes/modules/class-stock-handler.php:209
+#: includes/modules/class-stock-handler.php:229
 msgid "Cannot determine warehouse stock location."
 msgstr "No se puede determinar la ubicación de stock del almacén."
 
@@ -666,16 +712,18 @@ msgstr "Filtro por categoría"
 msgid "Charitable"
 msgstr "Charitable"
 
+#. translators: %d: number of mappings checked
 #: includes/class-cli.php:403
 #, php-format
 msgid "Checked: %d mapping(s)"
 msgstr "Verificadas: %d correspondencia(s)"
 
-#: admin/views/tab-health.php:76
+#: admin/views/tab-health.php:77
 msgid "Circuit Breaker"
 msgstr "Disyuntor"
 
-#: includes/trait-cli-system-commands.php:229
+#. translators: %s: module ID
+#: includes/trait-cli-system-commands.php:233
 #, php-format
 msgid "Circuit breaker reset for module \"%s\"."
 msgstr "Cortacircuitos restablecido para el módulo «%s»."
@@ -684,6 +732,7 @@ msgstr "Cortacircuitos restablecido para el módulo «%s»."
 msgid "Clean up (> 7 days)"
 msgstr "Limpiar (> 7 días)"
 
+#. translators: %s: module name or "all modules"
 #: includes/class-cli.php:500
 #, php-format
 msgid "Cleaning up orphaned mappings (%s)..."
@@ -695,7 +744,7 @@ msgstr ""
 "Haga clic en su avatar de usuario (arriba a la derecha) > Mi perfil > "
 "pestaña «Preferencias»."
 
-#: admin/views/tab-health.php:94
+#: admin/views/tab-health.php:95
 msgid "Closed"
 msgstr "Cerrado"
 
@@ -709,6 +758,7 @@ msgstr ""
 "Identificadores de categorías separados por comas para limitar la "
 "sincronización. Dejar vacío para sincronizar todo."
 
+#. translators: 1: referral ID, 2: referral description
 #: includes/modules/class-affiliatewp-handler.php:78
 #, php-format
 msgid "Commission #%1$d — %2$s"
@@ -718,12 +768,13 @@ msgstr "Comisión #%1$d — %2$s"
 msgid "Company"
 msgstr "Empresa"
 
+#. translators: %s: company name.
 #: includes/modules/class-job-manager-handler.php:154
 #, php-format
 msgid "Company: %s"
 msgstr "Empresa: %s"
 
-#: admin/views/tab-health.php:228
+#: admin/views/tab-health.php:244
 msgid "Compatibility warnings"
 msgstr "Avisos de compatibilidad"
 
@@ -732,6 +783,7 @@ msgstr "Avisos de compatibilidad"
 msgid "Completed"
 msgstr "Completado"
 
+#. translators: %s: header name
 #: admin/views/tab-connection.php:205
 #, php-format
 msgid "Configure this token in Odoo as the %s header."
@@ -749,6 +801,7 @@ msgstr "Regla de conflicto"
 msgid "Connect to Odoo"
 msgstr "Conectar con Odoo"
 
+#. translators: 1: Odoo URL, 2: database name, 3: protocol
 #: includes/class-cli.php:100
 #, php-format
 msgid "Connected to %1$s (db: %2$s, protocol: %3$s)"
@@ -762,6 +815,7 @@ msgstr "Conexión"
 msgid "Connection failed."
 msgstr "Error de conexión."
 
+#. translators: %s: error message
 #: includes/class-cli.php:187
 #, php-format
 msgid "Connection failed: %s"
@@ -775,6 +829,7 @@ msgstr "Ajustes de conexión guardados."
 msgid "Connection successful!"
 msgstr "¡Conexión exitosa!"
 
+#. translators: %d: Odoo user ID
 #: includes/class-cli.php:176
 #, php-format
 msgid "Connection successful! UID: %d"
@@ -784,11 +839,13 @@ msgstr "¡Conexión exitosa! UID: %d"
 msgid "Connection successful."
 msgstr "Conexión exitosa."
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:190
 #, php-format
 msgid "Contact Form 7: %s"
 msgstr "Contact Form 7: %s"
 
+#. translators: %s: contact person name
 #: includes/modules/class-wperp-crm-handler.php:104
 #, php-format
 msgid "Contact: %s"
@@ -814,6 +871,7 @@ msgstr ""
 "Convertir los precios usando los tipos de cambio de Odoo cuando la divisa "
 "del producto difiere de la de la tienda."
 
+#. translators: %s: cooking time in minutes (e.g. "30min").
 #: includes/modules/class-wprm-handler.php:105
 #, php-format
 msgid "Cook: %smin"
@@ -831,11 +889,13 @@ msgstr "Copiar"
 msgid "Copy the key immediately — it will not be shown again."
 msgstr "Copie la clave inmediatamente — no se mostrará de nuevo."
 
-#: includes/trait-cli-system-commands.php:182
+#. translators: 1: table names, 2: database error
+#: includes/trait-cli-system-commands.php:186
 #, php-format
 msgid "Could not create: %1$s. Database error: %2$s"
 msgstr "No se pudo crear: %1$s. Error de base de datos: %2$s"
 
+#. translators: %d: number of items that could not be queued
 #: includes/admin/class-bulk-handler.php:244
 #, php-format
 msgid ""
@@ -927,7 +987,7 @@ msgstr "Crítico"
 msgid "Critical messages are always logged."
 msgstr "Los mensajes críticos siempre se registran."
 
-#: admin/views/tab-health.php:156
+#: admin/views/tab-health.php:157
 msgid "Cron status"
 msgstr "Estado del cron"
 
@@ -935,12 +995,13 @@ msgstr "Estado del cron"
 msgid "Database"
 msgstr "Base de datos"
 
-#: admin/views/tab-health.php:193
+#. translators: %s: database error message
+#: admin/views/tab-health.php:194
 #, php-format
 msgid "Database error: %s"
 msgstr "Error de base de datos: %s"
 
-#: admin/views/tab-health.php:179
+#: admin/views/tab-health.php:180
 msgid "Database tables"
 msgstr "Tablas de la base de datos"
 
@@ -961,7 +1022,7 @@ msgstr "Rol de usuario predeterminado"
 msgid "Default warehouse ID"
 msgstr "ID del almacén por defecto"
 
-#: admin/views/tab-health.php:33
+#: admin/views/tab-health.php:34
 msgid "Degraded"
 msgstr "Degradado"
 
@@ -989,6 +1050,7 @@ msgstr "Dirección"
 msgid "Dismiss checklist"
 msgstr "Ocultar lista"
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:377
 #, php-format
 msgid "Divi: %s"
@@ -1047,6 +1109,7 @@ msgstr "Editar pedido"
 msgid "Edit Task"
 msgstr "Editar tarea"
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:360
 #, php-format
 msgid "Elementor: %s"
@@ -1056,6 +1119,7 @@ msgstr "Elementor: %s"
 msgid "Email"
 msgstr "Correo electrónico"
 
+#. translators: %s: module name
 #: admin/views/tab-modules.php:64
 #, php-format
 msgid "Enable %s module"
@@ -1094,6 +1158,7 @@ msgstr ""
 msgid "Enable the [wp4odoo_lead_form] shortcode."
 msgstr "Activar el shortcode [wp4odoo_lead_form]."
 
+#. translators: %s: campaign end date.
 #: includes/modules/class-crowdfunding-handler.php:107
 #, php-format
 msgid "End date: %s"
@@ -1114,11 +1179,13 @@ msgstr "Introduzca su clave API de Odoo."
 msgid "Entity type"
 msgstr "Tipo de entidad"
 
-#: includes/class-module-base.php:651
+#. translators: 1: entity type, 2: module identifier
+#: includes/class-module-base.php:655
 #, php-format
 msgid "Entity type \"%1$s\" is not registered in module \"%2$s\"."
 msgstr "El tipo de entidad «%1$s» no está registrado en el módulo «%2$s»."
 
+#. translators: 1: entity type, 2: module identifier, 3: available entity types
 #: includes/class-cli.php:365
 #, php-format
 msgid "Entity type \"%1$s\" not found in module \"%2$s\". Available: %3$s"
@@ -1208,7 +1275,7 @@ msgstr "Tareas Field Service"
 msgid "Field mappings"
 msgstr "Asignaciones de campos"
 
-#: admin/views/tab-health.php:202
+#: admin/views/tab-health.php:218
 msgid "Fields skipped on push"
 msgstr "Campos omitidos al enviar"
 
@@ -1216,6 +1283,7 @@ msgstr "Campos omitidos al enviar"
 msgid "Filter"
 msgstr "Filtrar"
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:221
 #, php-format
 msgid "Fluent Forms: %s"
@@ -1242,11 +1310,13 @@ msgstr ""
 msgid "Food item"
 msgstr "Artículo alimentario"
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:252
 #, php-format
 msgid "Formidable: %s"
 msgstr "Formidable: %s"
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:313
 #, php-format
 msgid "Forminator: %s"
@@ -1256,6 +1326,7 @@ msgstr "Forminator: %s"
 msgid "Forms"
 msgstr "Formularios"
 
+#. translators: %d: number of orphaned mappings found
 #: includes/class-cli.php:509
 #, php-format
 msgid "Found %d orphaned mapping(s):"
@@ -1265,6 +1336,7 @@ msgstr "%d correspondencia(s) huérfana(s) encontrada(s):"
 msgid "From"
 msgstr "Desde"
 
+#. translators: %s: funding goal amount.
 #: includes/modules/class-crowdfunding-handler.php:102
 #, php-format
 msgid "Funding goal: %s"
@@ -1297,11 +1369,11 @@ msgstr "GiveWP"
 msgid "GiveWP module enabled but GiveWP is not active."
 msgstr "Módulo GiveWP activado pero GiveWP no está activo."
 
-#: includes/trait-cli-system-commands.php:206
+#: includes/trait-cli-system-commands.php:210
 msgid "Global circuit breaker: OPEN"
 msgstr "Cortacircuitos global: ABIERTO"
 
-#: includes/trait-cli-system-commands.php:206
+#: includes/trait-cli-system-commands.php:210
 msgid "Global circuit breaker: closed"
 msgstr "Cortacircuitos global: cerrado"
 
@@ -1325,16 +1397,19 @@ msgstr "Vaya a Ajustes > Usuarios y compañías > Usuarios."
 msgid "Go to settings"
 msgstr "Ir a los ajustes"
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:126
 #, php-format
 msgid "Gravity Forms: %s"
 msgstr "Gravity Forms: %s"
 
+#. translators: %d: HTTP status code
 #: includes/api/class-odoo-json2.php:279
 #, php-format
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
+#. translators: %s: error message from HTTP request
 #: includes/api/trait-retryable-http.php:70
 #, php-format
 msgid "HTTP error: %s"
@@ -1346,11 +1421,11 @@ msgstr ""
 "¿Ha realizado una copia de seguridad de sus bases de datos de WordPress y "
 "Odoo?"
 
-#: admin/views/tab-health.php:37 includes/admin/class-settings-page.php:48
+#: admin/views/tab-health.php:38 includes/admin/class-settings-page.php:48
 msgid "Health"
 msgstr "Salud"
 
-#: admin/views/tab-health.php:34
+#: admin/views/tab-health.php:35
 msgid "Healthy"
 msgstr "Operativo"
 
@@ -1442,11 +1517,13 @@ msgstr "Error interno de encolamiento."
 msgid "Interval"
 msgstr "Intervalo"
 
-#: includes/class-sync-engine.php:432
+#. translators: %d: job ID
+#: includes/class-sync-engine.php:436
 #, php-format
 msgid "Invalid JSON payload in job #%d."
 msgstr "Payload JSON no válido en el trabajo #%d."
 
+#. translators: %d: HTTP status code
 #: includes/api/class-odoo-json2.php:315
 #: includes/api/class-odoo-jsonrpc.php:207
 #, php-format
@@ -1461,6 +1538,7 @@ msgstr "URL no válida."
 msgid "Invalid email address."
 msgstr "Dirección de correo electrónico no válida."
 
+#. translators: 1: format name, 2: allowed format names
 #: includes/trait-cli-queue-commands.php:34
 #: includes/trait-cli-queue-commands.php:66
 #, php-format
@@ -1471,7 +1549,8 @@ msgstr "Formato no válido «%1$s». Permitidos: %2$s"
 msgid "Invalid protocol. Use jsonrpc, xmlrpc or json2."
 msgstr "Protocolo no válido. Use jsonrpc, xmlrpc o json2."
 
-#: includes/class-sync-engine.php:470
+#. translators: 1: direction value, 2: job ID
+#: includes/class-sync-engine.php:474
 #, php-format
 msgid "Invalid sync direction \"%1$s\" in job #%2$d."
 msgstr "Dirección de sincronización no válida «%1$s» en el trabajo #%2$d."
@@ -1494,6 +1573,7 @@ msgstr "Inventario (stock) + Ventas (sale_management) + Facturación (account)"
 msgid "Invoice"
 msgstr "Factura"
 
+#. translators: %s: invoice ID/reference.
 #: includes/modules/class-wp-invoice-handler.php:154
 #, php-format
 msgid "Invoice %s"
@@ -1524,11 +1604,13 @@ msgstr ""
 msgid "JetEngine Meta module enabled but JetEngine is not active."
 msgstr "Módulo JetEngine Meta activado pero JetEngine no está activo."
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:326
 #, php-format
 msgid "JetFormBuilder: %s"
 msgstr "JetFormBuilder: %s"
 
+#. translators: %d: job ID
 #: includes/trait-cli-queue-commands.php:152
 #, php-format
 msgid "Job %d cancelled."
@@ -1560,11 +1642,20 @@ msgstr ""
 msgid "Knowledge Article"
 msgstr "Artículo Knowledge"
 
+#. translators: %s: timestamp of last completed sync
 #: includes/class-cli.php:129
 #, php-format
 msgid "Last completed: %s"
 msgstr "Último completado: %s"
 
+#. translators: 1: memory used in MB, 2: memory limit (e.g. "256 MB" or "unlimited")
+#: includes/class-memory-usage.php:113
+#, php-format
+msgid "Last sync run: %1$d MB of %2$s."
+msgstr "Última sincronización: %1$d MB de %2$s."
+
+#. translators: %s: datetime string
+#. translators: %s: formatted date/time of the last synchronization
 #: admin/views/tab-queue.php:68 includes/admin/class-admin.php:119
 #, php-format
 msgid "Last sync: %s"
@@ -1631,6 +1722,14 @@ msgstr "Inscripción LifterLMS"
 msgid "LifterLMS module enabled but LifterLMS is not active."
 msgstr "Módulo LifterLMS activado pero LifterLMS no está activo."
 
+#: includes/class-memory-usage.php:129
+msgid ""
+"Little headroom: synchronization stops a batch when memory nears the limit. "
+"Consider raising it (WP_MEMORY_LIMIT in wp-config.php)."
+msgstr ""
+"Poco margen: la sincronización detiene un lote cuando la memoria se acerca "
+"al límite. Considere aumentarlo (WP_MEMORY_LIMIT en wp-config.php)."
+
 #: admin/views/tab-modules.php:278
 msgid "Load from Odoo"
 msgstr "Cargar desde Odoo"
@@ -1640,6 +1739,7 @@ msgstr "Cargar desde Odoo"
 msgid "Loading..."
 msgstr "Cargando…"
 
+#. translators: %s: job location (e.g. "Paris, France").
 #: includes/modules/class-job-manager-handler.php:150
 #, php-format
 msgid "Location: %s"
@@ -1656,6 +1756,10 @@ msgstr "Registro"
 #: admin/views/tab-logs.php:16 includes/admin/class-settings-page.php:47
 msgid "Logs"
 msgstr "Registros"
+
+#: admin/views/tab-health.php:208
+msgid "Low headroom"
+msgstr "Poco margen"
 
 #: includes/modules/class-mc4wp-module.php:101
 msgid "MC4WP module enabled but Mailchimp for WP is not active."
@@ -1731,11 +1835,13 @@ msgstr "Asociar envíos"
 msgid "Map taxes"
 msgstr "Asociar impuestos"
 
+#. translators: 1: commission ID, 2: order ID
 #: includes/modules/class-wcfm-handler.php:127
 #, php-format
 msgid "Marketplace commission #%1$d — Order #%2$d"
 msgstr "Comisión del marketplace #%1$d — Pedido #%2$d"
 
+#. translators: 1: order ID
 #: includes/modules/class-dokan-handler.php:124
 #: includes/modules/class-wc-vendors-handler.php:123
 #, php-format
@@ -1777,6 +1883,7 @@ msgstr ""
 msgid "Message"
 msgstr "Mensaje"
 
+#. translators: %s: minimum pledge amount.
 #: includes/modules/class-crowdfunding-handler.php:112
 #, php-format
 msgid "Min pledge: %s"
@@ -1786,7 +1893,7 @@ msgstr "Contribución mínima: %s"
 msgid "Minimum level"
 msgstr "Nivel mínimo"
 
-#: admin/views/tab-health.php:187
+#: admin/views/tab-health.php:188
 msgid "Missing"
 msgstr "Faltantes"
 
@@ -1803,6 +1910,7 @@ msgstr "Identificador de módulo no encontrado."
 msgid "Missing required fields: module, entity_type, odoo_id."
 msgstr "Campos obligatorios faltantes: module, entity_type, odoo_id."
 
+#. translators: %s: comma-separated table names
 #: includes/trait-cli-system-commands.php:67
 #, php-format
 msgid "Missing tables: %s. Run: wp wp4odoo db repair"
@@ -1812,11 +1920,12 @@ msgstr "Faltan tablas: %s. Ejecute: wp wp4odoo db repair"
 msgid "Missing translation parameters."
 msgstr "Faltan parámetros de traducción."
 
-#: admin/views/tab-health.php:261 admin/views/tab-logs.php:96
+#: admin/views/tab-health.php:277 admin/views/tab-logs.php:96
 #: admin/views/tab-queue.php:82
 msgid "Module"
 msgstr "Módulo"
 
+#. translators: 1: module identifier, 2: conflicting module identifiers
 #: includes/trait-cli-module-commands.php:75
 #, php-format
 msgid ""
@@ -1826,33 +1935,38 @@ msgstr ""
 "El módulo «%1$s» entra en conflicto con los módulos activos: %2$s. Se "
 "desactivarán."
 
+#. translators: %s: module identifier
 #: includes/admin/trait-ajax-module-handlers.php:64
 #: includes/trait-cli-module-commands.php:95
 #, php-format
 msgid "Module \"%s\" disabled."
 msgstr "Módulo «%s» desactivado."
 
+#. translators: %s: module identifier
 #: includes/admin/trait-ajax-module-handlers.php:59
 #: includes/trait-cli-module-commands.php:92
 #, php-format
 msgid "Module \"%s\" enabled."
 msgstr "Módulo «%s» activado."
 
-#: includes/class-sync-engine.php:419
+#. translators: %s: module identifier
+#: includes/class-sync-engine.php:423
 #, php-format
 msgid "Module \"%s\" not found or not registered."
 msgstr "Módulo «%s» no encontrado o no registrado."
 
+#. translators: %s: module identifier
 #: includes/class-cli.php:356 includes/class-webhook-handler.php:356
 #, php-format
 msgid "Module \"%s\" not found."
 msgstr "Módulo «%s» no encontrado."
 
-#: admin/views/tab-health.php:102
+#: admin/views/tab-health.php:103
 msgid "Module breakers"
 msgstr "Disyuntores por módulo"
 
-#: includes/class-module-registry.php:475
+#. translators: 1: module class name, 2: error message
+#: includes/class-module-registry.php:478
 #, php-format
 msgid "Module failed to load (%1$s): %2$s"
 msgstr "Error al cargar el módulo (%1$s): %2$s"
@@ -1874,6 +1988,7 @@ msgstr "Nombre"
 msgid "Name and email are required."
 msgstr "El nombre y el correo electrónico son obligatorios."
 
+#. translators: %s: new webhook token
 #: includes/trait-cli-config-commands.php:158
 #, php-format
 msgid "New webhook token: %s"
@@ -1883,15 +1998,17 @@ msgstr "Nuevo token de webhook: %s"
 msgid "Newest wins"
 msgstr "El más reciente gana"
 
-#: admin/views/tab-health.php:130
+#: admin/views/tab-health.php:131
 msgid "Next cron run"
 msgstr "Próxima ejecución cron"
 
+#. translators: %s: human time difference
 #: includes/trait-cli-system-commands.php:112
 #, php-format
 msgid "Next run in %s."
 msgstr "Próxima ejecución en %s."
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:265
 #, php-format
 msgid "Ninja Forms: %s"
@@ -1944,7 +2061,7 @@ msgstr "No se encontraron oportunidades."
 msgid "No log entries."
 msgstr "Sin entradas de registro."
 
-#: includes/trait-cli-system-commands.php:219
+#: includes/trait-cli-system-commands.php:223
 msgid "No module circuit breaker is open."
 msgstr "Ningún cortacircuitos de módulo está abierto."
 
@@ -1989,7 +2106,7 @@ msgid "No translation plugin detected (WPML or Polylang required)."
 msgstr ""
 "No se detectó ningún plugin de traducción (se requiere WPML o Polylang)."
 
-#: includes/trait-cli-system-commands.php:128
+#: includes/trait-cli-system-commands.php:132
 msgid "None."
 msgstr "Ninguno."
 
@@ -2009,7 +2126,7 @@ msgstr "No configurado — no se ha definido la URL de Odoo."
 msgid "Not configured."
 msgstr "Sin configurar."
 
-#: admin/views/tab-health.php:147
+#: admin/views/tab-health.php:148
 msgid "Not scheduled"
 msgstr "No programado"
 
@@ -2033,6 +2150,10 @@ msgstr "Número de trabajos procesados por ejecución de cron."
 msgid "Number of orders/invoices shown per page in the customer portal."
 msgstr ""
 "Número de pedidos/facturas mostrados por página en el portal de cliente."
+
+#: admin/views/tab-health.php:210
+msgid "OK"
+msgstr "OK"
 
 #: admin/views/tab-connection.php:119
 msgid "Odoo 14-16"
@@ -2106,6 +2227,7 @@ msgstr ""
 "ID del proyecto Odoo (Community). Se usa cuando helpdesk.ticket no está "
 "disponible."
 
+#. translators: %s: error message from Odoo
 #: includes/api/class-odoo-json2.php:303
 #: includes/api/class-odoo-jsonrpc.php:236
 #, php-format
@@ -2116,6 +2238,7 @@ msgstr "Error RPC de Odoo: %s"
 msgid "Odoo URL"
 msgstr "URL de Odoo"
 
+#. translators: %s: error message from Odoo
 #: includes/api/class-odoo-xmlrpc.php:182
 #, php-format
 msgid "Odoo XML-RPC error: %s"
@@ -2167,7 +2290,7 @@ msgstr "ID de la carpeta raíz de Odoo"
 msgid "Odoo sync"
 msgstr "Sincronización Odoo"
 
-#: admin/views/tab-health.php:167
+#: admin/views/tab-health.php:168
 msgid "Odoo version"
 msgstr "Versión de Odoo"
 
@@ -2190,10 +2313,11 @@ msgid "Only sync users with this role. Leave empty to sync all."
 msgstr ""
 "Solo sincronizar usuarios con este rol. Dejar vacío para sincronizar todos."
 
-#: admin/views/tab-health.php:80
+#: admin/views/tab-health.php:81
 msgid "Open"
 msgstr "Abierto"
 
+#. translators: %s: module IDs
 #: includes/trait-cli-system-commands.php:99
 #, php-format
 msgid "Open for: %s"
@@ -2212,6 +2336,7 @@ msgstr ""
 msgid "Order"
 msgstr "Pedido"
 
+#. translators: %s: order number.
 #: includes/modules/class-ecwid-handler.php:109
 #, php-format
 msgid "Order %s"
@@ -2235,10 +2360,15 @@ msgstr "Pedidos"
 msgid "Orders per page"
 msgstr "Pedidos por página"
 
+#. translators: %d: number of orphaned mappings
 #: includes/class-cli.php:405
 #, php-format
 msgid "Orphaned: %d"
 msgstr "Huérfanos: %d"
+
+#: admin/views/tab-health.php:203
+msgid "PHP memory"
+msgstr "Memoria PHP"
 
 #: admin/views/tab-logs.php:56
 msgid "PMPro"
@@ -2256,11 +2386,13 @@ msgstr "Módulo PMPro activado pero Paid Memberships Pro no está activo."
 msgid "Packlink hooks"
 msgstr "Hooks Packlink"
 
-#: includes/trait-cli-system-commands.php:280
+#. translators: 1: current page, 2: total pages, 3: total entries
+#: includes/trait-cli-system-commands.php:284
 #, php-format
 msgid "Page %1$d of %2$d (%3$d entries)"
 msgstr "Página %1$d de %2$d (%3$d entradas)"
 
+#. translators: 1: current page number, 2: total pages, 3: total items
 #: includes/trait-cli-queue-commands.php:106
 #, php-format
 msgid "Page %1$d/%2$d (%3$d total)"
@@ -2273,7 +2405,7 @@ msgstr "Página %1$d/%2$d (%3$d en total)"
 msgid "Payment"
 msgstr "Pago"
 
-#: admin/views/tab-health.php:54 admin/views/tab-health.php:262
+#: admin/views/tab-health.php:55 admin/views/tab-health.php:278
 #: admin/views/tab-queue.php:23 admin/views/tab-queue.php:35
 #: includes/admin/class-admin.php:121
 msgid "Pending"
@@ -2284,6 +2416,7 @@ msgstr "Pendiente"
 msgid "Permission denied."
 msgstr "Permiso denegado."
 
+#. translators: %d: number of persons
 #: includes/modules/class-wc-bookings-handler.php:102
 #, php-format
 msgid "Persons: %d"
@@ -2293,6 +2426,7 @@ msgstr "Personas: %d"
 msgid "Phone"
 msgstr "Teléfono"
 
+#. translators: %s: login URL
 #: includes/modules/class-portal-manager.php:76
 #, php-format
 msgid "Please <a href=\"%s\">log in</a> to access your customer portal."
@@ -2312,7 +2446,8 @@ msgstr "Proporcione un ID de módulo. Uso: wp wp4odoo module enable <id>"
 msgid "Please provide a valid job ID. Usage: wp wp4odoo queue cancel <id>"
 msgstr "Proporcione un ID de tarea válido. Uso: wp wp4odoo queue cancel <id>"
 
-#: includes/trait-cli-system-commands.php:118
+#. translators: %s: module IDs
+#: includes/trait-cli-system-commands.php:122
 #, php-format
 msgid "Plugins outside their tested version range: %s"
 msgstr "Plugins fuera de su rango de versiones probado: %s"
@@ -2321,6 +2456,7 @@ msgstr "Plugins fuera de su rango de versiones probado: %s"
 msgid "Post type"
 msgstr "Tipo de contenido"
 
+#. translators: %s: preparation time in minutes (e.g. "15min").
 #: includes/modules/class-wprm-handler.php:100
 #, php-format
 msgid "Prep: %smin"
@@ -2804,6 +2940,7 @@ msgstr ""
 "Importar los números de seguimiento de Odoo a los metadatos de pedido de "
 "WooCommerce."
 
+#. translators: %s: marketplace plugin name.
 #: includes/modules/class-marketplace-module-base.php:223
 #, php-format
 msgid "Pull vendor status changes from Odoo back to %s."
@@ -2817,11 +2954,13 @@ msgstr "Obtener actualizaciones de vendedores desde Odoo"
 msgid "Purge logs"
 msgstr "Purgar registros"
 
+#. translators: %s: marketplace plugin name.
 #: includes/modules/class-marketplace-module-base.php:202
 #, php-format
 msgid "Push %s sub-orders to Odoo as purchase orders."
 msgstr "Enviar sub-pedidos de %s a Odoo como pedidos de compra."
 
+#. translators: %s: marketplace plugin name (e.g. Dokan, WCFM).
 #: includes/modules/class-marketplace-module-base.php:196
 #, php-format
 msgid "Push %s vendors to Odoo as supplier partners."
@@ -3404,7 +3543,7 @@ msgstr ""
 msgid "Queue"
 msgstr "Cola"
 
-#: admin/views/tab-health.php:257
+#: admin/views/tab-health.php:273
 msgid "Queue Depth by Module"
 msgstr "Profundidad de la cola por módulo"
 
@@ -3438,6 +3577,7 @@ msgstr "Módulo RCP activado pero Restrict Content Pro no está activo."
 msgid "Reconcile"
 msgstr "Reconciliación"
 
+#. translators: 1: module identifier, 2: entity type, 3: Odoo model name, 4: fix mode indicator
 #: includes/class-cli.php:384
 #, php-format
 msgid "Reconciling %1$s/%2$s against Odoo model %3$s%4$s..."
@@ -3451,6 +3591,7 @@ msgstr "Referencia"
 msgid "Refresh"
 msgstr "Actualizar"
 
+#. translators: %d: WC order ID
 #: includes/modules/class-wc-returns-handler.php:117
 #, php-format
 msgid "Refund for order #%d"
@@ -3476,6 +3617,7 @@ msgstr "Informar compatibilidad"
 msgid "Required Odoo Modules"
 msgstr "Módulos de Odoo requeridos"
 
+#. translators: %s: comma-separated list of Odoo model names with module hints
 #: includes/admin/class-admin-ajax.php:163
 #, php-format
 msgid ""
@@ -3549,6 +3691,7 @@ msgstr "Guardar ajustes de red"
 msgid "Save settings"
 msgstr "Guardar ajustes"
 
+#. translators: %s: module name or "all modules"
 #: includes/class-cli.php:497
 #, php-format
 msgid "Scanning for orphaned mappings (%s, dry-run)..."
@@ -3558,12 +3701,14 @@ msgstr "Buscando correspondencias huérfanas (%s, simulación)…"
 msgid "Scheduled"
 msgstr "Programado"
 
+#. translators: %d: number of deleted transients
 #: includes/admin/trait-ajax-monitor-handlers.php:235
 #, php-format
 msgid "Schema cache cleared (%d entries removed)."
 msgstr "Caché de esquema vaciada (%d entrada(s) eliminada(s))."
 
-#: includes/trait-cli-system-commands.php:160
+#. translators: 1: schema version, 2: plugin version stored in the database
+#: includes/trait-cli-system-commands.php:164
 #, php-format
 msgid "Schema version: %1$d — stored plugin version: %2$s"
 msgstr "Versión del esquema: %1$d — versión del plugin almacenada: %2$s"
@@ -3635,11 +3780,13 @@ msgstr "Módulo Sensei activado pero Sensei LMS no está activo."
 msgid "Server communication error."
 msgstr "Error de comunicación con el servidor."
 
+#. translators: 1: HTTP status code, 2: endpoint
 #: includes/api/trait-retryable-http.php:88
 #, php-format
 msgid "Server error HTTP %1$d on %2$s."
 msgstr "Error del servidor HTTP %1$d en %2$s."
 
+#. translators: %s: number of servings (e.g. "4" or "4 persons").
 #: includes/modules/class-wprm-handler.php:95
 #, php-format
 msgid "Servings: %s"
@@ -3649,6 +3796,7 @@ msgstr "Porciones: %s"
 msgid "Set active=false in Odoo instead of deleting the record."
 msgstr "Establecer active=false en Odoo en lugar de eliminar el registro."
 
+#. translators: %s: webhook URL
 #: admin/views/tab-connection.php:232
 #, php-format
 msgid "Set the URL to: %s"
@@ -3668,6 +3816,7 @@ msgstr ""
 "Establezca el disparador en «Al crear y actualizar» y el tipo de acción en "
 "«Ejecutar código Python»."
 
+#. translators: 1: setting name, 2: module ID
 #: includes/trait-cli-module-commands.php:249
 #, php-format
 msgid "Setting \"%1$s\" of module \"%2$s\" updated."
@@ -3739,7 +3888,7 @@ msgstr ""
 "están instalados en su instancia de Odoo. Active WP_DEBUG para ver los "
 "detalles técnicos."
 
-#: includes/trait-cli-system-commands.php:163
+#: includes/trait-cli-system-commands.php:167
 msgid "Some tables are missing. Run: wp wp4odoo db repair"
 msgstr "Faltan algunas tablas. Ejecute: wp wp4odoo db repair"
 
@@ -3760,7 +3909,8 @@ msgstr "Clave meta de fecha de inicio"
 msgid "Status"
 msgstr "Estado"
 
-#: includes/modules/class-stock-handler.php:117
+#. translators: %s: error message
+#: includes/modules/class-stock-handler.php:121
 #, php-format
 msgid "Stock push failed: %s"
 msgstr "Error en el envío de stock: %s"
@@ -3773,7 +3923,7 @@ msgstr "Envío de stock: producto WC no encontrado o sin gestión de stock."
 msgid "Stock push: no Odoo mapping for WC product."
 msgstr "Envío de stock: sin mapeo Odoo para el producto WC."
 
-#: includes/modules/class-stock-handler.php:76
+#: includes/modules/class-stock-handler.php:78
 msgid "Stock push: no Odoo product ID."
 msgstr "Envío de stock: sin ID de producto Odoo."
 
@@ -3781,7 +3931,7 @@ msgstr "Envío de stock: sin ID de producto Odoo."
 msgid "Store ID"
 msgstr "ID de la tienda"
 
-#: admin/views/tab-health.php:67
+#: admin/views/tab-health.php:68
 msgid "Success rate"
 msgstr "Tasa de éxito"
 
@@ -4260,7 +4410,7 @@ msgstr "Sincronizar roles mayoristas como listas de precios"
 msgid "Synchronization"
 msgstr "Sincronización"
 
-#: admin/views/tab-health.php:191
+#: admin/views/tab-health.php:192
 msgid ""
 "Synchronization cannot work without these tables. The plugin retries "
 "creating them on every admin page load; if they stay missing, the database "
@@ -4303,7 +4453,7 @@ msgstr "Sincronizar movimientos de stock entre WooCommerce y Odoo."
 msgid "System"
 msgstr "Sistema"
 
-#: admin/views/tab-health.php:42
+#: admin/views/tab-health.php:43
 msgid "System Status"
 msgstr "Estado del sistema"
 
@@ -4319,6 +4469,7 @@ msgstr "Asociación de impuestos"
 msgid "Test connection"
 msgstr "Probar conexión"
 
+#. translators: %s: Odoo server URL
 #: includes/class-cli.php:164
 #, php-format
 msgid "Testing connection to %s..."
@@ -4349,6 +4500,7 @@ msgstr ""
 msgid "The ID of the root Odoo document folder. Leave 0 to use the root."
 msgstr "El ID de la carpeta raíz de Odoo Documents. Deje 0 para usar la raíz."
 
+#. translators: %s: Odoo method name
 #: includes/api/class-odoo-json2.php:172
 #, php-format
 msgid ""
@@ -4369,7 +4521,10 @@ msgid ""
 "The Odoo Members app (membership.membership_line) does not exist on this "
 "Odoo server (it was removed in recent Odoo versions), so memberships cannot "
 "be synchronized to Odoo."
-msgstr "La aplicación Odoo Miembros (membership.membership_line) no existe en este servidor Odoo (se eliminó en las versiones recientes de Odoo), por lo que las membresías no se pueden sincronizar con Odoo."
+msgstr ""
+"La aplicación Odoo Miembros (membership.membership_line) no existe en este "
+"servidor Odoo (se eliminó en las versiones recientes de Odoo), por lo que "
+"las membresías no se pueden sincronizar con Odoo."
 
 #: includes/trait-cli-config-commands.php:92
 msgid ""
@@ -4397,6 +4552,7 @@ msgstr ""
 "El ID de la lista de precios de Odoo a utilizar (Ventas > Configuración > "
 "Listas de precios)."
 
+#. translators: 1: number of consecutive batch failures, 2: health admin URL
 #: includes/class-failure-notifier.php:122
 #, php-format
 msgid ""
@@ -4411,6 +4567,7 @@ msgstr ""
 "\n"
 "Consulte el panel de salud en %2$s"
 
+#. translators: 1: module identifier, 2: failure count, 3: health admin URL
 #: includes/class-failure-notifier.php:179
 #, php-format
 msgid ""
@@ -4434,6 +4591,7 @@ msgstr ""
 "El módulo de WooCommerce no está registrado (¿está WooCommerce activo y el "
 "módulo habilitado?)."
 
+#. translators: 1: number of failures, 2: queue admin URL
 #: includes/class-failure-notifier.php:233
 #, php-format
 msgid ""
@@ -4447,6 +4605,7 @@ msgstr ""
 "\n"
 "Por favor, revise la cola de sincronización en %2$s"
 
+#. translators: 1: comma-separated table names, 2: database error message
 #: includes/class-database-migration.php:149
 #, php-format
 msgid ""
@@ -4459,11 +4618,20 @@ msgstr ""
 "datos tiene el privilegio CREATE y vuelva a cargar esta página. Error de "
 "base de datos: %2$s"
 
+#: includes/class-memory-usage.php:120
+msgid ""
+"The last sync run was skipped: memory was already near the PHP limit before "
+"the first job. Raise the limit (WP_MEMORY_LIMIT in wp-config.php)."
+msgstr ""
+"La última sincronización se omitió: la memoria ya estaba cerca del límite de "
+"PHP antes de la primera tarea. Aumente el límite (WP_MEMORY_LIMIT en wp-"
+"config.php)."
+
 #: includes/trait-cli-system-commands.php:108
 msgid "The sync event is not scheduled."
 msgstr "El evento de sincronización no está programado."
 
-#: admin/views/tab-health.php:209
+#: admin/views/tab-health.php:225
 msgid ""
 "These fields do not exist in the Odoo version you are connected to, so they "
 "were left out of the data sent to Odoo. The rest of each record is still "
@@ -4478,7 +4646,10 @@ msgid ""
 "This Odoo version supports the JSON-2 API, which replaces the deprecated "
 "JSON-RPC and XML-RPC endpoints. You can switch the protocol to JSON-2 (an "
 "API key is required)."
-msgstr "Esta versión de Odoo admite la API JSON-2, que sustituye a los puntos de acceso JSON-RPC y XML-RPC obsoletos. Puede cambiar el protocolo a JSON-2 (se requiere una clave API)."
+msgstr ""
+"Esta versión de Odoo admite la API JSON-2, que sustituye a los puntos de "
+"acceso JSON-RPC y XML-RPC obsoletos. Puede cambiar el protocolo a JSON-2 (se "
+"requiere una clave API)."
 
 #: admin/views/network-settings.php:31
 msgid ""
@@ -4489,7 +4660,7 @@ msgstr ""
 "individuales pueden anularla con su propia conexión en Ajustes > Conector "
 "Odoo."
 
-#: includes/trait-cli-system-commands.php:286
+#: includes/trait-cli-system-commands.php:290
 msgid "This deletes ALL log entries of this site. Continue?"
 msgstr "Esto elimina TODAS las entradas de registro de este sitio. ¿Continuar?"
 
@@ -4501,6 +4672,12 @@ msgstr ""
 "Este módulo utiliza el polling de WP-Cron. Para intervalos fiables de 5 "
 "minutos, configure un cron del sistema y defina DISABLE_WP_CRON en wp- "
 "config.php."
+
+#. translators: 1: memory used in MB, 2: memory limit (e.g. "256 MB" or "unlimited")
+#: includes/class-memory-usage.php:105
+#, php-format
+msgid "This request: %1$d MB of %2$s."
+msgstr "Esta solicitud: %1$d MB de %2$s."
 
 #: includes/trait-cli-module-commands.php:226
 msgid "This setting is a boolean: use true or false."
@@ -4547,7 +4724,11 @@ msgid ""
 "Tip: create a dedicated Odoo user for the synchronization, with only the "
 "access rights the enabled modules need, and generate the API key from that "
 "user. You can revoke it at any time without affecting a person's account."
-msgstr "Consejo: cree un usuario de Odoo dedicado a la sincronización, con solo los derechos de acceso que necesitan los módulos activados, y genere la clave API desde ese usuario. Podrá revocarla en cualquier momento sin afectar a la cuenta de una persona."
+msgstr ""
+"Consejo: cree un usuario de Odoo dedicado a la sincronización, con solo los "
+"derechos de acceso que necesitan los módulos activados, y genere la clave "
+"API desde ese usuario. Podrá revocarla en cualquier momento sin afectar a la "
+"cuenta de una persona."
 
 #: admin/views/tab-logs.php:77
 msgid "To"
@@ -4557,6 +4738,7 @@ msgstr "Hasta"
 msgid "Token"
 msgstr "Token"
 
+#. translators: %s: webhook token
 #: includes/trait-cli-config-commands.php:149
 #, php-format
 msgid "Token: %s"
@@ -4570,6 +4752,10 @@ msgstr ""
 "Token: (todavía ninguno — se genera al registrar por primera vez las rutas "
 "REST, o ejecute «wp wp4odoo webhook rotate»)"
 
+#: admin/views/tab-health.php:206
+msgid "Too low"
+msgstr "Demasiado baja"
+
 #: includes/class-rate-limiter.php:177
 msgid "Too many requests. Please try again later."
 msgstr "Demasiadas solicitudes. Inténtelo de nuevo más tarde."
@@ -4578,6 +4764,7 @@ msgstr "Demasiadas solicitudes. Inténtelo de nuevo más tarde."
 msgid "Total"
 msgstr "Total"
 
+#. translators: %s: total time in minutes (e.g. "45min").
 #: includes/modules/class-wprm-handler.php:110
 #, php-format
 msgid "Total: %smin"
@@ -4611,6 +4798,7 @@ msgstr "URL"
 msgid "Ultimate Member module enabled but Ultimate Member is not active."
 msgstr "Módulo Ultimate Member activado pero Ultimate Member no está activo."
 
+#. translators: %d: job ID
 #: includes/trait-cli-queue-commands.php:155
 #, php-format
 msgid "Unable to cancel job %d (not found or not pending)."
@@ -4654,6 +4842,7 @@ msgstr "Error desconocido."
 msgid "Unknown module."
 msgstr "Módulo desconocido."
 
+#. translators: %s: module identifier
 #: includes/trait-cli-module-commands.php:64
 #: includes/trait-cli-module-commands.php:114
 #, php-format
@@ -4663,16 +4852,19 @@ msgstr ""
 "Módulo desconocido: %s. Use «wp wp4odoo module list» para ver los módulos "
 "disponibles."
 
+#. translators: 1: setting name, 2: module ID, 3: available setting names
 #: includes/trait-cli-module-commands.php:218
 #, php-format
 msgid "Unknown setting \"%1$s\" for module \"%2$s\". Available: %3$s"
 msgstr "Ajuste «%1$s» desconocido para el módulo «%2$s». Disponibles: %3$s"
 
+#. translators: %s: subcommand name
 #: includes/class-cli.php:554
 #, php-format
 msgid "Unknown subcommand: %s. Available: flush"
 msgstr "Subcomando desconocido: %s. Disponibles: flush"
 
+#. translators: %s: subcommand name
 #: includes/class-cli.php:596
 #, php-format
 msgid ""
@@ -4681,11 +4873,13 @@ msgstr ""
 "Subcomando desconocido: %s. Disponibles: list, enable, disable, info, "
 "settings, set"
 
-#: includes/trait-cli-system-commands.php:300
+#. translators: %s: subcommand name
+#: includes/trait-cli-system-commands.php:304
 #, php-format
 msgid "Unknown subcommand: %s. Available: list, purge"
 msgstr "Subcomando desconocido: %s. Disponibles: list, purge"
 
+#. translators: %s: subcommand name
 #: includes/class-cli.php:233
 #, php-format
 msgid ""
@@ -4694,38 +4888,44 @@ msgstr ""
 "Subcomando desconocido: %s. Disponibles: run, export-products, import-"
 "products"
 
+#. translators: %s: subcommand name
 #: includes/trait-cli-config-commands.php:163
 #, php-format
 msgid "Unknown subcommand: %s. Available: show, rotate"
 msgstr "Subcomando desconocido: %s. Disponibles: show, rotate"
 
+#. translators: %s: subcommand name
 #: includes/trait-cli-config-commands.php:73
 #, php-format
 msgid "Unknown subcommand: %s. Available: show, set"
 msgstr "Subcomando desconocido: %s. Disponibles: show, set"
 
+#. translators: %s: subcommand name
 #: includes/class-cli.php:305
 #, php-format
 msgid "Unknown subcommand: %s. Available: stats, list, retry, cleanup, cancel"
 msgstr ""
 "Subcomando desconocido: %s. Disponibles: stats, list, retry, cleanup, cancel"
 
+#. translators: %s: subcommand name
 #: includes/class-cli.php:650
 #, php-format
 msgid "Unknown subcommand: %s. Available: status, repair"
 msgstr "Subcomando desconocido: %s. Disponibles: status, repair"
 
-#: includes/trait-cli-system-commands.php:242
+#. translators: %s: subcommand name
+#: includes/trait-cli-system-commands.php:246
 #, php-format
 msgid "Unknown subcommand: %s. Available: status, reset"
 msgstr "Subcomando desconocido: %s. Disponibles: status, reset"
 
+#. translators: %s: subcommand name
 #: includes/class-cli.php:477
 #, php-format
 msgid "Unknown subcommand: %s. Usage: wp wp4odoo cleanup orphans"
 msgstr "Subcomando desconocido: %s. Uso: wp wp4odoo cleanup orphans"
 
-#: admin/views/tab-health.php:172
+#: admin/views/tab-health.php:173
 msgid "Unknown — run a connection test in the Connection tab."
 msgstr "Desconocida: ejecute una prueba de conexión en la pestaña Conexión."
 
@@ -4765,6 +4965,7 @@ msgstr "Ver pedido"
 msgid "View Task"
 msgstr "Ver tarea"
 
+#. translators: 1: sub-order ID, 2: parent order ID
 #: includes/modules/class-marketplace-handler-base.php:136
 #, php-format
 msgid "WC #%1$d (sub-order of #%2$d)"
@@ -4853,6 +5054,7 @@ msgstr ""
 msgid "WC Vendors module enabled but WC Vendors is not active."
 msgstr "Módulo WC Vendors activado pero WC Vendors no está activo."
 
+#. translators: %s: WC product name
 #: includes/modules/class-wc-inventory-handler.php:188
 #, php-format
 msgid "WC stock adjustment: %s"
@@ -4866,6 +5068,7 @@ msgstr "Módulo WCFM activado pero WCFM Marketplace no está activo."
 msgid "WP All Import"
 msgstr "WP All Import"
 
+#. translators: 1: import ID, 2: number of records
 #: includes/modules/trait-wpai-hooks.php:108
 #, php-format
 msgid "WP All Import #%1$d: enqueued %2$d records for Odoo sync."
@@ -4974,6 +5177,7 @@ msgstr ""
 "Una copia de seguridad completa (WordPress + Odoo) le permite revertir en "
 "caso de problema."
 
+#. translators: %s: form title
 #: includes/modules/class-form-field-extractor.php:177
 #, php-format
 msgid "WPForms: %s"
@@ -4995,6 +5199,7 @@ msgstr "Webhook"
 msgid "Webhook URL"
 msgstr "URL del webhook"
 
+#. translators: %s: webhook URL
 #: includes/trait-cli-config-commands.php:148
 #, php-format
 msgid "Webhook URL: %s"
@@ -5026,6 +5231,7 @@ msgstr "WooCommerce:"
 msgid "WordPress For Odoo"
 msgstr "WordPress For Odoo"
 
+#. translators: %s: plugin version number
 #: includes/class-cli.php:92
 #, php-format
 msgid "WordPress For Odoo v%s"
@@ -5088,6 +5294,7 @@ msgstr ""
 msgid "Your message has been sent successfully."
 msgstr "Su mensaje se ha enviado correctamente."
 
+#. translators: %d: number of consecutive failures
 #: includes/class-failure-notifier.php:227
 #, php-format
 msgid "[WP4Odoo] %d consecutive sync failures"
@@ -5097,6 +5304,7 @@ msgstr "[WP4Odoo] %d fallos de sincronización consecutivos"
 msgid "[WP4Odoo] Circuit breaker opened"
 msgstr "[WP4Odoo] Disyuntor activado"
 
+#. translators: %s: module identifier
 #: includes/class-failure-notifier.php:173
 #, php-format
 msgid "[WP4Odoo] Module circuit breaker opened: %s"
@@ -5118,7 +5326,8 @@ msgstr "predeterminado"
 msgid "i18n"
 msgstr "i18n"
 
-#: admin/views/tab-health.php:138
+#. translators: %s: human time diff
+#: admin/views/tab-health.php:139
 #, php-format
 msgid "in %s"
 msgstr "en %s"
@@ -5127,7 +5336,8 @@ msgstr "en %s"
 msgid "is almost ready! Configure your Odoo connection to get started."
 msgstr "¡está casi listo! Configure su conexión con Odoo para comenzar."
 
-#: admin/views/tab-health.php:218
+#. translators: %s: human time difference
+#: admin/views/tab-health.php:234
 #, php-format
 msgid "last %s ago"
 msgstr "última hace %s"
@@ -5136,7 +5346,7 @@ msgstr "última hace %s"
 msgid "myCRED module enabled but myCRED is not active."
 msgstr "Módulo myCRED activado pero myCRED no está activo."
 
-#: admin/views/tab-health.php:142
+#: admin/views/tab-health.php:143
 msgid "overdue"
 msgstr "atrasado"
 
@@ -5147,6 +5357,10 @@ msgstr "El stock.picking no tiene un sale.order vinculado."
 #: includes/modules/class-wc-pull-coordinator.php:246
 msgid "stock.picking not found."
 msgstr "stock.picking no encontrado."
+
+#: includes/class-memory-usage.php:167
+msgid "unlimited"
+msgstr "ilimitada"
 
 #: admin/views/tab-modules.php:202
 msgid "— Select —"

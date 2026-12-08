@@ -382,4 +382,22 @@ class ModuleRegistryTest extends TestCase {
 		// But all() should still return detected modules.
 		$this->assertNotEmpty( $this->registry->all() );
 	}
+
+	public function test_disabled_undetected_module_is_not_offered(): void {
+		// Paid Memberships Pro is not loaded in the unit tests: detect() is false.
+		$this->assertFalse( \WP4Odoo\Modules\PMPro_Module::detect() );
+		$this->registry->register_all();
+
+		// Detection is deferred for disabled modules, but get() and all() still apply it.
+		$this->assertNull( $this->registry->get( 'pmpro' ) );
+		$this->assertArrayNotHasKey( 'pmpro', $this->registry->all() );
+	}
+
+	public function test_enabled_undetected_module_is_neither_registered_nor_booted(): void {
+		$GLOBALS['_wp_options']['wp4odoo_module_pmpro_enabled'] = true;
+		$this->registry->register_all();
+
+		$this->assertNull( $this->registry->get( 'pmpro' ) );
+		$this->assertSame( 0, $this->registry->get_booted_count() );
+	}
 }

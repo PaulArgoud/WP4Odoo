@@ -384,6 +384,7 @@ WordPress For Odoo/
 │   ├── class-webhook-handler.php      # REST API endpoints for Odoo webhooks, HMAC signature
 │   ├── class-rate-limiter.php        # Dual-strategy rate limiter (atomic wp_cache_incr + transient fallback)
 │   ├── class-schema-drop-log.php     # Fields dropped from pushes (unknown to the Odoo version): batched option write, shown in the Health tab
+│   ├── class-memory-usage.php        # PHP memory headroom: peak of each sync run (option), assessment for the Health tab and `wp wp4odoo health`
 │   ├── class-schema-cache.php        # fields_get() cache (memory + transient) for field validation; flush_all() clears transients + fires action
 │   ├── class-reconciler.php          # Entity map reconciliation against live Odoo records
 │   ├── class-cli.php                 # WP-CLI commands (loaded only in CLI context); uses the CLI_Queue_Commands, CLI_Module_Commands, CLI_System_Commands (health, db, breaker, logs) and CLI_Config_Commands (connection, webhook, bulk products) traits
@@ -402,7 +403,7 @@ WordPress For Odoo/
 │       ├── tab-modules.php            #   Module cards with AJAX toggles + inline settings panels
 │       ├── tab-queue.php              #   Stats cards + paginated jobs table
 │       ├── tab-logs.php               #   Filter bar + AJAX paginated log table
-│       ├── tab-health.php             #   Health dashboard (system status, queue stats, circuit breaker, module breakers, cron, Odoo version, database tables, skipped fields)
+│       ├── tab-health.php             #   Health dashboard (system status, queue stats, circuit breaker, module breakers, cron, Odoo version, database tables, PHP memory, skipped fields)
 │       └── network-settings.php       #   Network admin: shared connection + site → company_id table
 │
 ├── assets/                            # Frontend assets
@@ -418,10 +419,11 @@ WordPress For Odoo/
 ├── templates/
 │   └── customer-portal.php           #   Customer portal HTML template (orders/invoices tabs)
 │
-├── .github/workflows/                 # ci.yml (PHP 8.2–8.5, integration incl. WordPress dev), compat.yml (Odoo 17–20, weekly), api-surface.yml (on demand), release.yml (ZIP on version tag)
+├── .github/workflows/                 # ci.yml (PHP 8.2–8.5, integration incl. WordPress dev; push + weekly), compat.yml (Odoo 17–20, weekly), api-surface.yml (on demand), release.yml (ZIP on version tag)
+├── .github/scripts/                   # report-scheduled-failure.sh (opens or updates an issue when a weekly run fails)
 ├── .distignore                        # Files left out of the release ZIP
 ├── tests/compat/                      # Compatibility run: real Odoo 17 to 20 + latest free plugins (see tests/compat/README.md)
-├── tests/                             # 5659 unit tests (8617 assertions) + 52 integration tests (wp-env)
+├── tests/                             # 5673 unit tests (8646 assertions) + 52 integration tests (wp-env)
 │   ├── bootstrap.php                 #   Unit test bootstrap: constants, stub loading, plugin class requires
 │   ├── bootstrap-integration.php     #   Integration test bootstrap: loads WP test framework (wp-env)
 │   ├── stubs/
@@ -816,7 +818,7 @@ Module_Base (abstract)
 
 **Module lifecycle:**
 1. `Module_Registry::register_all()` is called on the `init` hook
-2. Modules instantiated and registered via `register($id, $module)`
+2. Enabled modules are detected (`$class::detect()`), instantiated and registered via `register($id, $module)`. Disabled modules are only remembered (class name): they are detected and instantiated on demand by `get()` / `all()` (admin screens, WP-CLI), so a front-end request does not load their classes
 3. If module is enabled (via `Settings_Repository::is_module_enabled()`) → sequential checks: dependency status → required modules → exclusive group → deprecation → `$module->boot()`. Blocked modules generate a `version_warnings` entry visible in admin
 4. `boot()` registers module-specific WordPress hooks
 
@@ -898,7 +900,7 @@ WP Event               Sync Engine (cron)           Odoo
 - Deduplication: updates an existing `pending` job rather than creating a duplicate (atomic via `SELECT … FOR UPDATE`)
 - Configurable batch size (50 items per cron tick by default)
 - Stale job recovery: configurable timeout (60–3600 s, default 600 s via `stale_timeout` sync setting)
-- Memory safety: batch processing stops when PHP memory usage exceeds 80% of `memory_limit`
+- Memory safety: batch processing stops when PHP memory usage exceeds 80% of `memory_limit` (filter `wp4odoo_engine_memory_threshold`); a run skipped for that reason before its first job is recorded by `Memory_Usage` and reported as an error in the health report
 - Transient-cached stats: `get_stats()` and `get_health_metrics()` use 5-minute transient cache to avoid repeated COUNT queries on admin pages. Cache invalidated once after batch processing (not per-enqueue) to avoid transient thrashing
 - Migration rollback: `run_migrations()` stops on first failure and preserves the schema version, preventing partial upgrades
 
@@ -1308,7 +1310,7 @@ All user inputs are sanitized with:
 | Modules | `tab-modules.php` | Card grid with AJAX toggle switches, inline settings panels, dependency check, sync direction badges |
 | Queue | `tab-queue.php` | 4 status cards, jobs table with server-side pagination, retry/cleanup/cancel |
 | Logs | `tab-logs.php` | Filter bar (level, module, dates), AJAX paginated log table, purge |
-| Health | `tab-health.php` | System status banner, stats grid (modules/queue/latency/success rate), circuit breaker, cron status, Odoo version, database table status (missing tables + last creation error), fields skipped on push (`Schema_Drop_Log`), compatibility warnings, queue depth by module |
+| Health | `tab-health.php` | System status banner, stats grid (modules/queue/latency/success rate), circuit breaker, cron status, Odoo version, database table status (missing tables + last creation error), PHP memory headroom (`Memory_Usage`), fields skipped on push (`Schema_Drop_Log`), compatibility warnings, queue depth by module |
 
 **Key classes:**
 - `Admin` — orchestrator: menu registration, asset enqueuing, plugin settings link, activation redirect, setup notice, backup warning banner, version warnings with compatibility report links (`build_compat_report_url()`)

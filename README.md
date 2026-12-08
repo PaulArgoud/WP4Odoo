@@ -21,13 +21,13 @@ Modular WordPress plugin that creates a seamless, bidirectional bridge between W
 - **Triple Transport** — JSON-RPC 2.0 (default for Odoo 17+), JSON-2 (Odoo 19+, bearer API key — Odoo's replacement for the deprecated RPC endpoints) and XML-RPC (legacy), swappable via settings, shared HTTP layer via `Retryable_Http` trait. Retry orchestration at queue level (exponential backoff via `Sync_Engine`)
 - **Encrypted Credentials** — API keys encrypted at rest with libsodium (OpenSSL fallback)
 - **Webhooks** — REST API endpoints for real-time notifications from Odoo, with per-IP rate limiting
-- **Admin Dashboard** — 6-tab settings interface (Connection, Sync, Modules, Queue, Logs, Health) with guided onboarding and system health monitoring. The Health tab also shows the detected Odoo version, the state of the plugin's database tables, the fields skipped on push because the Odoo version does not have them, and the plugins running above their tested version
+- **Admin Dashboard** — 6-tab settings interface (Connection, Sync, Modules, Queue, Logs, Health) with guided onboarding and system health monitoring. The Health tab also shows the detected Odoo version, the state of the plugin's database tables, the fields skipped on push because the Odoo version does not have them, the PHP memory headroom (current request and last sync run), and the plugins running above their tested version
 - **Self-healing database** — Missing tables or pending migrations (files copied or updated in place, activation hook skipped) are repaired automatically on the next admin request; a failure is reported in an admin notice and the Health tab
 - **WP-CLI** — Full command suite (`status`, `health`, `test`, `connection`, `sync`, `queue`, `module`, `logs`, `db`, `breaker`, `webhook`, `cache`, `cleanup`, `reconcile`) covering every admin-UI operation, for headless management
 - **WPML / Polylang Translation Sync** — Multilingual product sync via WPML or Polylang: pushes translated names/descriptions to Odoo with language context, pulls translations back to create/update translated posts. Category and attribute value translations included
 - **Multisite** — WordPress Multisite support: each site in a network syncs with a specific Odoo company (`res.company`). Shared network connection with per-site company_id mapping. Network admin page for centralized configuration
 - **Extensible** — Register custom modules via `wp4odoo_register_modules`; filter data with `wp4odoo_map_to_odoo_*` / `wp4odoo_map_from_odoo_*`; map ACF or JetEngine custom fields to Odoo via meta-modules
-- **Multilingual** — 1077 translatable strings, ships with English, French, and Spanish. Translation-ready via `.po`/`.mo`
+- **Multilingual** — 1087 translatable strings, ships with English, French, and Spanish. Translation-ready via `.po`/`.mo`
 
 ## Requirements
 
@@ -230,7 +230,7 @@ composer install
 composer check          # Runs PHPCS + PHPUnit + PHPStan (mirrors CI)
 ```
 
-CI runs the suite on PHP 8.2 to 8.5, the integration tests on the current and the development version of WordPress, and — weekly — the compatibility run below. Pushing a version tag builds the installable ZIP and attaches it to the GitHub release. Integration tests require Docker. A compatibility run against real Odoo servers and the latest releases of the free third-party plugins is described in [tests/compat/README.md](tests/compat/README.md).
+CI runs the suite on PHP 8.2 to 8.5 and the integration tests on the current and the development version of WordPress, on every push and weekly, together with the compatibility run below; a failed weekly run opens a GitHub issue. Pushing a version tag builds the installable ZIP and attaches it to the GitHub release. Integration tests require Docker. A compatibility run against real Odoo servers and the latest releases of the free third-party plugins is described in [tests/compat/README.md](tests/compat/README.md).
 
 - 📖 [ARCHITECTURE.md](ARCHITECTURE.md) — Class diagrams, data flows, REST API endpoints, hooks & filters reference
 - 📝 [CHANGELOG.md](CHANGELOG.md) — Version history

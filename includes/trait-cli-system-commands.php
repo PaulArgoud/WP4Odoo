@@ -112,6 +112,10 @@ trait CLI_System_Commands {
 			$add( 'cron', 'ok', sprintf( /* translators: %s: human time difference */ __( 'Next run in %s.', 'wp4odoo' ), human_time_diff( time(), max( time(), (int) $next ) ) ) );
 		}
 
+		// PHP memory headroom (this process and the last sync run).
+		$memory = Memory_Usage::assess();
+		$add( 'memory', $memory['status'], $memory['detail'] );
+
 		// Plugin versions outside the tested range.
 		$warnings = \WP4Odoo_Plugin::instance()->module_registry()->get_version_warnings();
 		if ( $warnings ) {
