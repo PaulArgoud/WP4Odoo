@@ -936,7 +936,7 @@ POST /jsonrpc           POST /xmlrpc/2/common  POST /json/2/<model>/<method>
 
 The protocol is configurable in options (`wp4odoo_connection.protocol`). JSON-RPC is the default for Odoo 17+.
 
-**Compatibility status:** all three transports were verified against live Odoo 19.0 and 20.0 servers (authentication, CRUD, `search_read`, `fields_get`, sale order confirmation, invoice posting, modern context-based translations, stock adjustment) and the integration suite against WordPress 7.1.4.
+**Compatibility status:** all three transports were verified against live Odoo 19.0 and 20.0 servers (authentication, CRUD, `search_read`, `fields_get`, sale order confirmation, invoice posting, modern context-based translations, stock adjustment) and the integration suite against WordPress 7.2.
 
 `Odoo_Json2` targets `POST /json/2/<model>/<method>` (Odoo's replacement for the deprecated `/jsonrpc` and `/xmlrpc/2`). It authenticates with a bearer API key and the `X-Odoo-Database` header, resolves the uid through `res.users/context_get`, and reads the server version from `/web/webclient/version_info` (best effort). Because `Odoo_Client` speaks the `execute_kw` dialect, the transport translates positional arguments into JSON-2 named arguments (`search`/`search_read`/`search_count` → `domain`, `read` → `ids`+`fields`, `write` → `ids`+`vals`, `create` → `vals_list`, record actions such as `action_confirm` → `ids`); a single-dict `create` still returns an int. JSON-2 reports Odoo errors with HTTP 4xx/5xx and a JSON body, so the transport parses 5xx bodies (via the `$parse_server_errors` flag of `Retryable_Http::http_post_with_retry()`) and appends the Odoo exception class to the message; 401/403/404/422 are classified as permanent by `Error_Classification`.
 

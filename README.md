@@ -52,7 +52,7 @@ PHP 8.2+, MySQL 8.0+ / MariaDB 10.5+, WordPress 6.0+, Odoo 17+ (JSON-RPC / JSON-
 - **Odoo 14 – 16** — uses XML-RPC (legacy transport, select in plugin settings)
 - **Odoo < 14** — not supported (external API incompatibilities)
 
-WordPress compatibility: requires 6.0+, tested up to **WordPress 7.1** (PHP 8.3, WooCommerce 11.x).
+WordPress compatibility: requires 6.0+, tested up to **WordPress 7.2** (PHP 8.3, WooCommerce 11.x).
 
 Odoo field changes: fields that a given Odoo version does not have (for example `res.partner.company_name` in Odoo 20) are skipped with a warning (listed in the Health tab) instead of making Odoo reject the record, and fields renamed between versions are translated automatically. The Odoo *Members* app (`membership`) does not exist in Odoo 18 to 20, so the membership modules (MemberPress, PMPro, RCP, WooCommerce Memberships) cannot push memberships there; Helpdesk, Subscriptions, Documents, Knowledge and Field Service remain Odoo Enterprise apps.
 

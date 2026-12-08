@@ -2,9 +2,9 @@
 Contributors: paulargoud
 Tags: odoo, woocommerce, erp, sync, crm
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.10.2
+Stable tag: 3.10.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,9 @@ Yes. Each site in a network can sync with a specific Odoo company, sharing a sin
 
 == Changelog ==
 
+= 3.10.3 =
+* Changed: Tested up to WordPress 7.2; the compatibility and integration test environments now work with WordPress 7.2 and WP-CLI 3. No change to the plugin code.
+
 = 3.10.2 =
 * Fixed: Stock sync on Odoo 14 to 17 (the Odoo product is now made storable on every version, not only 18+); Food Ordering order note on Odoo 18; PHP 8.5 deprecation notice.
 * Added: Installable ZIP attached to each GitHub release; tested on PHP 8.2 to 8.5, the WordPress development version and Odoo 17 to 20.
@@ -94,6 +97,9 @@ Yes. Each site in a network can sync with a specific Odoo company, sharing a sin
 See [CHANGELOG.md](https://github.com/PaulArgoud/wp4odoo/blob/main/CHANGELOG.md) for the complete history.
 
 == Upgrade Notice ==
+
+= 3.10.3 =
+Tested with WordPress 7.2. No functional change. Safe upgrade.
 
 = 3.10.2 =
 Fixes stock sync on Odoo 14 to 17 and a PHP 8.5 deprecation notice. Safe upgrade.
