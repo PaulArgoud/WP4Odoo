@@ -8,6 +8,11 @@ DIR=wp-content/plugins/wp4odoo/tests/compat
 fail=0
 total=0
 
+# WP-CLI 3 loads `wp plugin …` in an admin context, where activation redirects fire
+# (Sensei LMS redirects to its setup wizard and exits): every later `wp plugin` command
+# then dies silently and no plugin can be deactivated. Keep the plain CLI context.
+wp() { command wp --context=cli "$@"; }
+
 # wp-env installs WooCommerce as "woocommerce.latest-stable"; several plugins (e.g. WC Vendors)
 # check for the standard path woocommerce/woocommerce.php, so use the regular copy.
 wp plugin deactivate woocommerce.latest-stable >/dev/null 2>&1 || true

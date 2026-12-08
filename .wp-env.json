@@ -3,6 +3,9 @@
 		".",
 		"https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip"
 	],
+	"config": {
+		"WP_MEMORY_LIMIT": "512M"
+	},
 	"env": {
 		"tests": {
 			"phpVersion": "8.3"

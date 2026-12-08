@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- **Compatibility run on WordPress 7.2 and WP-CLI 3** — WordPress 7.2 with WooCommerce now peaks at about 127 MB in WP-CLI, so every script of the weekly run hit the container's 128M PHP limit; the test environments now set `WP_MEMORY_LIMIT` to 512M (`.wp-env.json`, also used by the integration tests). WP-CLI 3 also loads `wp plugin …` commands in an admin context, where Sensei LMS's setup-wizard redirect ends each command silently, so no plugin could be deactivated after it; `plugins.sh` keeps the plain CLI context (`--context=cli`). Plugin code is unchanged
+
 ## [3.10.2] - 2026-11-30
 
 ### Added
