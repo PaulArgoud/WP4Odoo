@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.11.0] - 2026-12-08
 
 ### Added
 - **PHP memory in the health report** — The Health tab and `wp wp4odoo health` show the memory used by the current request and by the last sync run against the PHP limit. Each sync run now records its peak usage (option `wp4odoo_sync_memory`, written only when the rounded figures change). Warning from 70% of the limit; error when the last run was skipped because memory was already near the limit before the first job — the sync engine stops at 80%, so on a site whose plugins use most of a low limit (WordPress 7.2 + WooCommerce reach about 127 MB of 128M in WP-CLI) synchronization stalled with only a log line

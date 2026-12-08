@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: WP4Odoo 3.10.3\n"
+"Project-Id-Version: WP4Odoo 3.11.0\n"
 "Report-Msgid-Bugs-To: support@avalia.io\n"
 "POT-Creation-Date: 2026-12-08 20:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"

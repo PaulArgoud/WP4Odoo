@@ -4,7 +4,7 @@ Tags: odoo, woocommerce, erp, sync, crm
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 3.10.3
+Stable tag: 3.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -65,6 +65,10 @@ Yes. Each site in a network can sync with a specific Odoo company, sharing a sin
 
 == Changelog ==
 
+= 3.11.0 =
+* Added: PHP memory headroom in the Health tab and `wp wp4odoo health` (current request and last sync run), with an error when a sync run was skipped because memory was too close to the PHP limit.
+* Changed: Lighter boot: disabled modules are no longer loaded on every request (33 files instead of 177 with no module enabled, about 4 MB less memory per request).
+
 = 3.10.3 =
 * Changed: Tested up to WordPress 7.2; the compatibility and integration test environments now work with WordPress 7.2 and WP-CLI 3. No change to the plugin code.
 
@@ -97,6 +101,9 @@ Yes. Each site in a network can sync with a specific Odoo company, sharing a sin
 See [CHANGELOG.md](https://github.com/PaulArgoud/wp4odoo/blob/main/CHANGELOG.md) for the complete history.
 
 == Upgrade Notice ==
+
+= 3.11.0 =
+Shows PHP memory headroom in the Health tab and loads less code on every request. Safe upgrade.
 
 = 3.10.3 =
 Tested with WordPress 7.2. No functional change. Safe upgrade.
